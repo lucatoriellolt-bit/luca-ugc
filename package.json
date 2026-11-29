@@ -1,0 +1,37 @@
+{
+  "name": "luca-ugc-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UGC-Creator-Website von Luca Toriello (statischer Next.js-Export)",
+  "author": "Luca Toriello",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/referenz-entfernen.mjs",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "referenz:extrahieren": "node scripts/referenz/extract-leana.mjs && node scripts/referenz/extract-leana-vectors.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "playwright-core": "^1.65.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

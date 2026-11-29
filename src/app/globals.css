@@ -1,0 +1,525 @@
+@import "tailwindcss";
+
+/*
+ * Design-System „ugc by Luca Toriello“
+ * Aufbau und Maße: ~/Desktop/Website Design Vorlage (DESIGN.md)
+ * Farben, Schriften, Grafikstil: an leanatoriello.com/ugc gemessen
+ * Beschreibung: docs/design-system.md
+ */
+
+@theme inline {
+  /* ---- Farben (an Leanas Seite gemessen, identisch mit DESIGN.md) ---- */
+  --color-greige: #dcd5cf; /* Grundfläche */
+  --color-warmweiss: #f6f3ef; /* Matcha-Land-Bereich (nur in Lucas Design) */
+  --color-lavendel: #dce0f1; /* Band unter dem Hero, Kontaktbereich */
+  --color-butter: #fbf7ba; /* Pinselstriche, Fotorahmen, Stempel, helle Buttons */
+  --color-espresso: #1b0a02; /* Text, dunkle Buttons */
+  --color-creme: #fff6de; /* Akzentfläche von Leanas Founder-Seite, Reserve */
+  --color-weiss: #ffffff;
+  --color-espresso-weich: #6b4a3a; /* Link-Hover aus dem Design */
+  --color-handy: #161616; /* Handy-Körper */
+  --color-handy-ring: #b9b4ae; /* silberner Ring */
+
+  /* ---- Schriften (lokal, alle SIL OFL) ---- */
+  --font-titel: var(--font-patrick-hand-sc), "Trebuchet MS", sans-serif;
+  --font-mono: var(--font-fira-code), ui-monospace, Menlo, monospace;
+  --font-display: var(--font-caprasimo), Georgia, serif;
+  --font-notiz: var(--font-patrick-hand-sc), "Trebuchet MS", cursive;
+  --font-sans: var(--font-fira-code), ui-monospace, Menlo, monospace;
+  --font-heading: var(--font-titel);
+
+  /* ---- Schriftgrössen (aus dem Design) ---- */
+  --text-klein: 13px; /* Schildchen, Quellenzeile */
+  --text-info: 14px; /* Bildunterschriften, Footer, Formular-Labels */
+  --text-lead: 15px; /* Hero-Satz, Kontaktdaten */
+  --text-fliess: 16px; /* Fliesstext, Zeilenhöhe 1.6 */
+  --text-nav: 18px; /* Navigation, Pill im Hero */
+  --text-pill: 19px; /* Pill-Buttons in Abschnitten */
+  --text-h1: clamp(26px, 2.5vw, 36px); /* Hero-H1 */
+  --text-h2: clamp(34px, 4.1vw, 56px); /* Abschnittstitel */
+  --text-seite: clamp(44px, 5.6vw, 80px); /* Seitentitel der Unterseiten */
+
+  /* ---- Sperrung ---- */
+  --tracking-titel: 0.2em;
+  --tracking-notiz: 0.14em;
+
+  /* ---- Radien ---- */
+  --radius-pill: 999px;
+  --radius-eingabe: 12px;
+  --radius-bild: 22px;
+  --radius-karte: 26px;
+  --radius-handy: 42px;
+  --radius-handy-bild: 33px;
+
+  /* ---- Schatten (Leanas Seite ist flach; Schatten stammen aus Lucas Design) ---- */
+  --shadow-pill: 0 6px 0 -2px rgb(27 10 2 / 0.14);
+  --shadow-handy: 0 0 0 2px #b9b4ae, 0 26px 42px -20px rgb(27 10 2 / 0.5);
+  --shadow-postkarte: 0 22px 34px -20px rgb(27 10 2 / 0.55);
+
+  /* ---- Abstände ---- */
+  --spacing-rand: 40px; /* Seitenrand Desktop */
+  --spacing-rand-mobil: 20px; /* Seitenrand bis 760px */
+  --spacing-abschnitt: 104px; /* vertikaler Abschnittsabstand */
+  --container-seite: 1240px; /* maximale Inhaltsbreite */
+
+  /* ---- Bewegung ---- */
+  --ease-karussell: cubic-bezier(0.22, 0.8, 0.2, 1);
+  --duration-karussell: 600ms;
+  --duration-blende: 350ms;
+
+  /* ---- shadcn-Grundvariablen auf die Marke gelegt ---- */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  --background: #dcd5cf;
+  --foreground: #1b0a02;
+  --card: #ffffff;
+  --card-foreground: #1b0a02;
+  --popover: #ffffff;
+  --popover-foreground: #1b0a02;
+  --primary: #1b0a02;
+  --primary-foreground: #fbf7ba;
+  --secondary: #ffffff;
+  --secondary-foreground: #1b0a02;
+  --muted: #f6f3ef;
+  --muted-foreground: #1b0a02;
+  --accent: #fbf7ba;
+  --accent-foreground: #1b0a02;
+  --destructive: #a3231a;
+  --border: #1b0a02;
+  --input: #1b0a02;
+  --ring: #1b0a02;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-mono;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: var(--text-fliess);
+    line-height: 1.6;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-espresso);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Titel: handschriftliche Kapitälchen, weit gesperrt */
+  .titel {
+    font-family: var(--font-titel);
+    letter-spacing: var(--tracking-titel);
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 0;
+  }
+  /* Handschrift-Notiz */
+  .notiz {
+    font-family: var(--font-notiz);
+    letter-spacing: var(--tracking-notiz);
+    font-weight: 400;
+    line-height: 1;
+  }
+  /* Logo „ugc“ und Markenname */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+  .seite {
+    /* 1240 px Inhaltsbreite plus Seitenrand, wie .wrap im Design (dort content-box) */
+    box-sizing: content-box;
+    max-width: var(--container-seite);
+    margin-inline: auto;
+    padding-inline: var(--spacing-rand-mobil);
+  }
+  @media (min-width: 761px) {
+    .seite {
+      padding-inline: var(--spacing-rand);
+    }
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 28px;
+    border-radius: var(--radius-pill);
+    background: var(--color-weiss);
+    color: var(--color-espresso);
+    text-decoration: none;
+    box-shadow: var(--shadow-pill);
+  }
+  .pill-dunkel {
+    background: var(--color-espresso);
+    color: var(--color-butter);
+  }
+  .postkarte {
+    background: var(--color-butter);
+    padding: 10px 10px 38px;
+    box-shadow: var(--shadow-postkarte);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Handy: eigener Rahmen, in Glanzring, Notch und Seitentasten an       */
+/* Leanas Rahmen angelehnt. Alle Maße in cqw, skaliert mit der Breite.  */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .handy {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 18.5;
+    container-type: inline-size;
+    isolation: isolate;
+  }
+  .handy-koerper {
+    position: absolute;
+    inset: 0;
+    display: block;
+    box-sizing: border-box;
+    padding: 1.25cqw;
+    border-radius: 15cqw;
+    /* polierter Stahlring: helle und dunkle Reflexe im Wechsel, wie bei Leanas Rahmen */
+    background: conic-gradient(
+      from 215deg,
+      #f6f4f1 0deg,
+      #5f5b57 40deg,
+      #e9e6e2 85deg,
+      #4b4845 135deg,
+      #f3f1ee 185deg,
+      #6d6964 235deg,
+      #dcd8d3 290deg,
+      #55514d 330deg,
+      #f6f4f1 360deg
+    );
+    box-shadow:
+      0 0 0 0.3cqw #2f2d2b,
+      0 26px 42px -20px rgb(27 10 2 / 0.5);
+  }
+  .handy-blende {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 2.6cqw;
+    border-radius: 13.8cqw;
+    background: #0e0e0e;
+    box-shadow:
+      0 0 0 0.25cqw #1c1b1a,
+      inset 0 0 0 0.3cqw #2a2928;
+  }
+  .handy-schirm {
+    position: relative;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 11.2cqw;
+    background: #000;
+    /* Safari: runde Ecken auch bei Videos und Transformationen sauber beschneiden */
+    isolation: isolate;
+  }
+  .handy-schirm > img,
+  .handy-schirm > video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .handy-notch {
+    position: absolute;
+    top: 3.7cqw;
+    left: 50%;
+    width: 40%;
+    height: 7.4cqw;
+    transform: translateX(-50%);
+    border-radius: 0 0 5.2cqw 5.2cqw;
+    background: #0e0e0e;
+    z-index: 2;
+  }
+  .handy-notch::before {
+    /* Lautsprecher */
+    content: "";
+    position: absolute;
+    top: 2.6cqw;
+    left: 50%;
+    width: 26%;
+    height: 1.1cqw;
+    transform: translateX(-58%);
+    border-radius: 1cqw;
+    background: #2a2928;
+  }
+  .handy-notch::after {
+    /* Kamera */
+    content: "";
+    position: absolute;
+    top: 2.1cqw;
+    left: 72%;
+    width: 2.1cqw;
+    height: 2.1cqw;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #33415c 0%, #141a26 55%, #0b0d12 100%);
+  }
+  .handy-taste {
+    position: absolute;
+    width: 1.5cqw;
+    border-radius: 0.7cqw;
+    background: linear-gradient(180deg, #8f8a85, #4f4b48 22%, #cfcbc6 50%, #4f4b48 78%, #8f8a85);
+    z-index: -1;
+  }
+  .handy-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 21cqw;
+    height: 21cqw;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+    background: rgb(27 10 2 / 0.74);
+    transform: translate(-50%, -50%);
+    transition: opacity var(--duration-blende) ease;
+    pointer-events: none;
+  }
+  .handy-play svg {
+    width: 36%;
+    height: 36%;
+  }
+  .handy-knopf {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: 15% / 7.3%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .handy-knopf:focus-visible {
+    outline: 3px solid var(--color-espresso);
+    outline-offset: 5px;
+  }
+  .handy-video {
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+  .handy-video[data-sichtbar="true"] {
+    opacity: 1;
+  }
+
+  /* ---------------- Hero-Karussell ---------------- */
+  .karussell {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 0.93;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .karussell-platz {
+    /* Jedes Handy liegt am Platz der Mitte; die Seitenplätze entstehen nur über transform. */
+    position: absolute;
+    left: 28%;
+    top: 0;
+    width: 44%;
+    transform-origin: 50% 50%;
+    transition: transform var(--duration-karussell) var(--ease-karussell);
+    will-change: transform;
+  }
+  .karussell-platz[data-platz="mitte"] {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  .karussell-platz[data-platz="rechts"] {
+    transform: translate3d(75%, 3.03%, 0) scale(0.7727) rotate(7deg);
+  }
+  .karussell-platz[data-platz="links"] {
+    transform: translate3d(-75%, 3.03%, 0) scale(0.7727) rotate(-7deg);
+  }
+  .karussell-text {
+    transition:
+      opacity var(--duration-blende) ease,
+      transform var(--duration-blende) ease;
+  }
+
+  @keyframes ueberblenden-a {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes ueberblenden-b {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    /* Keine Bewegung: Plätze wechseln sofort, die Handys blenden nur über. */
+    .karussell-platz {
+      transition: none;
+      transition-delay: 0ms !important;
+    }
+    .karussell[data-takt="a"] .karussell-platz {
+      animation: ueberblenden-a 320ms ease both;
+    }
+    .karussell[data-takt="b"] .karussell-platz {
+      animation: ueberblenden-b 320ms ease both;
+    }
+    .karussell-text {
+      transition: opacity var(--duration-blende) ease;
+      transform: none !important;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Sichtbare Markierung für offene Platzhalter. Vor der Veröffentlichung darf keiner mehr übrig sein. */
+[data-todo="true"] {
+  outline: 1.5px dashed var(--color-espresso);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+[id] {
+  scroll-margin-top: 16px;
+}
+
+/* Impressum und Datenschutz */
+.rechtstext h2 {
+  font-family: var(--font-titel);
+  letter-spacing: 0.14em;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 20px 0 0;
+}
+.rechtstext p,
+.rechtstext ul {
+  margin: 0;
+}
+.rechtstext ul {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.rechtstext a {
+  text-decoration: underline;
+}
+
+/* ---------------- Einblenden beim Scrollen und weicher Seitenwechsel ---------------- */
+[data-einblenden] {
+  transition:
+    opacity 620ms ease,
+    transform 720ms var(--ease-karussell);
+  will-change: opacity, transform;
+}
+[data-einblenden="wartet"] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+}
+[data-einblenden="da"] {
+  will-change: auto;
+}
+@keyframes seitenwechsel {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.seitenwechsel {
+  animation: seitenwechsel 420ms var(--ease-karussell) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-einblenden] {
+    transition: none;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .seitenwechsel {
+    animation: none;
+  }
+}
+
+/* ---------------- Navigation: Unterstrich der aktiven Seite ---------------- */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  /* die Sperrung hängt hinter dem letzten Buchstaben: den Strich dort enden lassen */
+  right: 0.14em;
+  bottom: 7px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--color-espresso);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--ease-karussell);
+}
+.nav-link:hover::after {
+  transform: scaleX(0.4);
+}
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+/* Contact ist ein Knopf: aktiv bekommt er einen Ring */
+.nav-contact[aria-current="page"] {
+  outline: 2.5px solid var(--color-espresso);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-link::after {
+    transition: none;
+  }
+}
