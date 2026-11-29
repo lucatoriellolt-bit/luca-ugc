@@ -1,11 +1,14 @@
 import { kontakt } from "@/lib/inhalte";
 import { Kontaktformular } from "./Kontaktformular";
+import { Pinselkante } from "./Pinselkante";
 
 /** „Let’s work together“ auf Lavendel: Text, WhatsApp und E-mail, Kontaktdaten, rechts das Formular. */
 export function KontaktBereich({ alsSeitentitel = false }: { alsSeitentitel?: boolean }) {
   const Titel = alsSeitentitel ? "h1" : "h2";
   return (
-    <section id="contact" className="bg-lavendel">
+    <section id="contact" className="relative bg-lavendel">
+      {alsSeitentitel ? null : <Pinselkante farbe="lavendel" />}
+      <Pinselkante farbe="lavendel" seite="unten" />
       <div className="seite grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] items-start gap-x-[72px] gap-y-14 py-[80px] min-[761px]:py-[104px]">
         <div className="flex flex-col items-start gap-[22px]">
           <Titel className="titel text-[length:var(--text-h2)]">Let’s work together</Titel>

@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { Bild } from "@/components/handy/Bild";
 import { pfad } from "@/lib/pfad";
+import { Auffaechern } from "./Auffaechern";
 
 // Reihenfolge wie im Design; die Bildausschnitte sind schon in die Dateien gerechnet.
 const orte = [
@@ -32,7 +33,7 @@ export function Orte() {
           <h2 className="titel text-[length:var(--text-h2)]">Your next ad could be shot here.</h2>
           <p className="m-0">Choose your character. From calm interiors to the Swiss Alps, your brand can become part of different worlds.</p>
         </div>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-4 min-[761px]:grid-cols-[repeat(auto-fit,minmax(min(270px,100%),1fr))] min-[761px]:gap-x-6 min-[761px]:gap-y-[30px]">
+        <div id="orte-raster" className="grid grid-cols-2 gap-x-3 gap-y-4 min-[761px]:grid-cols-[repeat(auto-fit,minmax(min(270px,100%),1fr))] min-[761px]:gap-x-6 min-[761px]:gap-y-[30px]">
           {orte.map((o) => (
             <div key={o.kuerzel} className="postkarte box-border max-[760px]:!p-[6px] max-[760px]:!pb-[22px]">
               <Bild
@@ -47,6 +48,7 @@ export function Orte() {
             </div>
           ))}
         </div>
+        <Auffaechern zielId="orte-raster" />
       </div>
     </section>
   );

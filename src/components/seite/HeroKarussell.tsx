@@ -71,6 +71,7 @@ export function HeroKarussell() {
       <div
         className="karussell"
         data-takt={takt}
+        data-spielt={spielt}
         role="group"
         aria-roledescription="carousel"
         aria-label="Spec ads. Use the arrow keys to switch phones, Enter to play."
@@ -110,7 +111,7 @@ export function HeroKarussell() {
           viewBox="-28 -1 706 593"
           preserveAspectRatio="none"
           fill="#FBF7BA"
-          className="pointer-events-none absolute"
+          className="hero-schwung pointer-events-none absolute"
           style={{ left: "-13.07%", top: "-3.17%", width: "127.96%", height: "102.37%" }}
         >
           <path d={SCHWUNG} />

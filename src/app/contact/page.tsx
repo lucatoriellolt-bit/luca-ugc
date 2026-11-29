@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Faq } from "@/components/seite/Faq";
 import { KontaktBereich } from "@/components/seite/KontaktBereich";
 
 export const metadata: Metadata = {
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function Contact() {
-  return <KontaktBereich alsSeitentitel />;
+  return (
+    <>
+      <KontaktBereich alsSeitentitel />
+      <Faq />
+    </>
+  );
 }

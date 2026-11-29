@@ -3,6 +3,7 @@ import { Bild } from "@/components/handy/Bild";
 import { VideoHandy } from "@/components/handy/VideoHandy";
 import { Bogen } from "@/components/seite/Bogen";
 import { KontaktBand } from "@/components/seite/KontaktBand";
+import { Pinselkante } from "@/components/seite/Pinselkante";
 import { matchaLand } from "@/lib/inhalte";
 
 // References: Case Study Matcha Land. Aufgabe und Umsetzung beschreiben nur, was im Video zu sehen ist.
@@ -39,7 +40,8 @@ export default function References() {
         </div>
       </header>
 
-      <section id="matcha" className="bg-warmweiss">
+      <section id="matcha" className="relative bg-warmweiss">
+        <Pinselkante farbe="warmweiss" seite="unten" />
         <div className="seite flex flex-wrap items-center justify-center gap-x-[88px] gap-y-14 py-[80px] min-[761px]:py-[96px]">
           <div className="relative mx-[26px] min-w-[220px] flex-[0_1_270px]">
             <Bogen ecke="ol" />

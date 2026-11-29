@@ -2,10 +2,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { VideoHandy } from "@/components/handy/VideoHandy";
-import { Bogen, type Ecke } from "@/components/seite/Bogen";
+import { Bogen } from "@/components/seite/Bogen";
 import { KontaktBand } from "@/components/seite/KontaktBand";
 import { Orte } from "@/components/seite/Orte";
-import { matchaLand, specAds } from "@/lib/inhalte";
+import { Pinselkante } from "@/components/seite/Pinselkante";
+import { SpecAdsRaster } from "@/components/seite/SpecAdsRaster";
+import { matchaLand } from "@/lib/inhalte";
 import { pfad } from "@/lib/pfad";
 
 // Work: Texte aus unterseite-work.html. Der Kopf ist neu aufgebaut: Seitentitel und Matcha Land teilen sich einen Abschnitt.
@@ -16,13 +18,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work/" },
 };
 
-const ecken: Ecke[] = ["ol", "ur", "or"];
-
 export default function Work() {
   return (
     <>
       {/* Seitentitel und Kundenarbeit Matcha Land in einem Abschnitt: links Titel und Text, rechts das Handy gross */}
-      <header id="top" className="bg-lavendel">
+      <header id="top" className="relative bg-lavendel">
+        <Pinselkante farbe="lavendel" seite="unten" />
         <div className="seite grid grid-cols-1 items-center gap-x-[72px] gap-y-10 pb-[72px] pt-[48px] min-[900px]:grid-cols-[minmax(0,1fr)_auto] min-[900px]:gap-y-9 min-[900px]:pb-[96px] min-[900px]:pt-[80px]">
           <h1 className="titel text-[length:var(--text-seite)] min-[900px]:col-start-1 min-[900px]:row-start-1 min-[900px]:self-end">My work</h1>
 
@@ -71,33 +72,7 @@ export default function Work() {
           <h2 className="titel text-[length:var(--text-h2)]">This could be your next ad</h2>
           <span className="notiz text-[30px] !leading-[1.1] min-[761px]:text-[36px]">scripted, shot &amp; edited by me</span>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(230px,100%),1fr))] items-start gap-x-10 gap-y-14">
-          {specAds.map((video, i) => (
-            <figure key={video.id} className="m-0 flex flex-col items-center gap-[22px]">
-              <div className="relative w-full max-w-[250px]">
-                <Bogen ecke={ecken[i]} />
-                <div className="relative">
-                  <VideoHandy video={video} sizes="232px" />
-                </div>
-              </div>
-              <figcaption className="flex max-w-[270px] flex-col items-center gap-[6px] text-center">
-                <span className="titel text-[23px]">{video.name}</span>
-                <span className="text-[14px] font-bold">{video.kurz}</span>
-                <span className="text-[14px]">{video.beschreibung}</span>
-                <span className="mt-[6px] rounded-full border-[1.5px] border-espresso px-3 py-[2px] text-[13px]">Spec ad</span>
-              </figcaption>
-            </figure>
-          ))}
-          <div className="flex flex-col items-center gap-[22px]">
-            <div className="box-border flex aspect-[9/18.5] w-full max-w-[250px] flex-col items-center justify-center gap-[18px] rounded-[42px] border-[2.5px] border-dashed border-espresso p-6 text-center">
-              <span className="notiz text-[40px] !leading-[1.05]">your product here</span>
-              <img src={pfad("/grafik/pfeil-runter.svg")} alt="" aria-hidden="true" width={60} height={64} loading="lazy" />
-              <Link className="pill pill-dunkel titel !px-5 text-[18px]" href="/contact/">
-                Request a video
-              </Link>
-            </div>
-          </div>
-        </div>
+        <SpecAdsRaster />
       </section>
 
       {/* Orte, an denen gedreht werden kann */}

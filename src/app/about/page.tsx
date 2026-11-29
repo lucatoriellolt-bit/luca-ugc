@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IchFotos } from "@/components/seite/IchFotos";
 import { KontaktBand } from "@/components/seite/KontaktBand";
+import { Leistungen } from "@/components/seite/Leistungen";
+import { Pinselkante } from "@/components/seite/Pinselkante";
 
 // About: „Why work with me?“, Equipment, Sprachen, Standorte. Die Ortsbilder stehen auf Work und der Startseite.
 // Es steht nur drin, was aus der Design-Vorlage bekannt ist. Alles Weitere ist als Platzhalter markiert.
@@ -36,7 +38,9 @@ export default function About() {
         <IchFotos sofort />
       </header>
 
-      <section className="bg-warmweiss">
+      <section className="relative bg-warmweiss">
+        <Pinselkante farbe="warmweiss" />
+        <Pinselkante farbe="warmweiss" seite="unten" />
         <div className="seite flex flex-col gap-12 py-[80px] min-[761px]:py-[104px]">
           <h2 className={h2}>Why work with me?</h2>
           <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-x-14 gap-y-11 p-0">
@@ -84,7 +88,9 @@ export default function About() {
         </div>
       </section>
 
-      <section className="seite grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-x-14 gap-y-12 py-[80px] min-[761px]:py-[104px]">
+      <Leistungen />
+
+      <section className="seite grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-x-14 gap-y-12 pb-[80px] min-[761px]:pb-[104px]">
         <article className="flex flex-col gap-4">
           <h2 className="titel text-[clamp(28px,3vw,40px)]">Equipment</h2>
           <p className="m-0">Professional equipment for high-quality, cinematic productions when needed.</p>

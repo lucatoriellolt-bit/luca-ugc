@@ -35,7 +35,8 @@ const zustand = (page) =>
       mitte: plaetze.find((p) => p.platz === "mitte")?.name,
       video: v ? { src: v.getAttribute("src"), paused: v.paused, t: +v.currentTime.toFixed(2), muted: v.muted, volume: v.volume, sichtbar: v.dataset.sichtbar } : null,
       text: { opacity: getComputedStyle(text).opacity, inhalt: text.innerText.replace(/\n+/g, " | ") },
-      buehne: { x: Math.round(buehne.x), y: Math.round(buehne.y), w: Math.round(buehne.width), h: Math.round(buehne.height) },
+      // Lage im Dokument (nicht im Fenster), damit Scrollen nicht als Sprung zählt
+      buehne: { x: Math.round(buehne.x), y: Math.round(buehne.y + scrollY), w: Math.round(buehne.width), h: Math.round(buehne.height) },
       seitenhoehe: document.documentElement.scrollHeight,
       ueberlauf: document.documentElement.scrollWidth > innerWidth,
     };
@@ -116,7 +117,7 @@ async function lauf(name, viewport, mobil) {
   ok("Play-Knopf ausgeblendet", s.plaetze.find((p) => p.platz === "mitte").play === "0");
   ok("Titel, Kategorie und Spec ad eingeblendet", s.text.opacity === "1" && s.text.inhalt.includes("Supplements") && s.text.inhalt.includes("Spec ad"), s.text.inhalt);
   ok("Geladen wurde nur das mittlere Video", [...new Set(mp4)].join() === "supplements.mp4", [...new Set(mp4)].join());
-  ok("Kein Springen im Layout beim Abspielen", JSON.stringify(s.buehne) === JSON.stringify(start.buehne) && s.seitenhoehe === start.seitenhoehe);
+  ok("Kein Springen im Layout beim Abspielen", JSON.stringify(s.buehne) === JSON.stringify(start.buehne) && s.seitenhoehe === start.seitenhoehe, `${JSON.stringify(start.buehne)} ${start.seitenhoehe} -> ${JSON.stringify(s.buehne)} ${s.seitenhoehe}`);
   await foto("02-spielt");
 
   await mitte().click();

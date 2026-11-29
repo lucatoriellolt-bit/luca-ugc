@@ -2,11 +2,17 @@
 import Link from "next/link";
 import { Bild } from "@/components/handy/Bild";
 import { VideoHandy } from "@/components/handy/VideoHandy";
+import { Ablauf } from "@/components/seite/Ablauf";
 import { Bogen } from "@/components/seite/Bogen";
 import { HeroKarussell } from "@/components/seite/HeroKarussell";
 import { IchFotos } from "@/components/seite/IchFotos";
 import { KontaktBereich } from "@/components/seite/KontaktBereich";
+import { Kringel } from "@/components/seite/Kringel";
+import { Laufband } from "@/components/seite/Laufband";
 import { Orte } from "@/components/seite/Orte";
+import { Pinselkante } from "@/components/seite/Pinselkante";
+import { Status } from "@/components/seite/Status";
+import { UntertitelTitel } from "@/components/seite/UntertitelTitel";
 import { matchaLand, specAds } from "@/lib/inhalte";
 import { pfad } from "@/lib/pfad";
 
@@ -23,8 +29,9 @@ export default function Startseite() {
       {/* 2. Hero */}
       <header id="top" className="seite flex flex-wrap items-center gap-x-14 gap-y-10 pb-6 pt-5 min-[761px]:pt-7">
         <div className="relative z-[5] flex min-w-0 max-w-[420px] flex-[1_1_300px] flex-col items-start gap-[18px]">
+          <Status />
           <span className="notiz text-[36px]">Hi, I’m Luca.</span>
-          <h1 className="titel text-[length:var(--text-h1)]">I create stories around products.</h1>
+          <UntertitelTitel className="titel text-[length:var(--text-h1)]" text="I create stories around products." />
           <p className="m-0 text-[15px]">UGC creator based in Zurich and Southern Germany. Content in German and English.</p>
           <div className="flex flex-wrap gap-x-[14px] gap-y-3 pt-1">
             <a className="pill pill-dunkel titel text-[18px]" href="#contact">
@@ -38,10 +45,12 @@ export default function Startseite() {
           <div className="flex items-center gap-4 pt-[14px] max-[760px]:hidden">
             <svg role="img" aria-label="ugc creator, social media marketing" viewBox="0 0 140 140" className="h-[118px] w-[118px] flex-none -rotate-12">
               <circle cx="70" cy="70" r="68" fill="#FBF7BA" />
-              <path id="stempel-kreis" d="M18 70 a 52 52 0 1 1 104 0 a 52 52 0 1 1 -104 0" fill="none" />
-              <text fill="#1B0A02" style={{ fontFamily: "var(--font-titel)", fontSize: "12.5px", letterSpacing: "2px" }}>
-                <textPath href="#stempel-kreis">ugc creator · social media marketing ·</textPath>
-              </text>
+              <g className="stempel-ring">
+                <path id="stempel-kreis" d="M18 70 a 52 52 0 1 1 104 0 a 52 52 0 1 1 -104 0" fill="none" />
+                <text fill="#1B0A02" style={{ fontFamily: "var(--font-titel)", fontSize: "12.5px", letterSpacing: "2px" }}>
+                  <textPath href="#stempel-kreis">ugc creator · social media marketing ·</textPath>
+                </text>
+              </g>
               <text x="70" y="84" textAnchor="middle" fill="#1B0A02" style={{ fontFamily: "var(--font-display)", fontSize: "44px" }}>
                 ugc
               </text>
@@ -56,9 +65,13 @@ export default function Startseite() {
       </header>
 
       {/* 3. Lavendel-Band */}
-      <section className="bg-lavendel">
+      <section className="relative bg-lavendel">
+        <Pinselkante farbe="lavendel" />
+        <Pinselkante farbe="lavendel" seite="unten" />
         <div className="seite flex flex-wrap items-center justify-center gap-x-9 gap-y-[18px] pb-[34px] pt-[30px]">
-          <p className="m-0 max-w-[250px] text-[17px]">Looking for content that feels real?</p>
+          <p className="m-0 max-w-[270px] text-[17px]">
+            Looking for content that feels <Kringel>real</Kringel>?
+          </p>
           <img src={pfad("/grafik/pfeil-rechts-flach.svg")} alt="" aria-hidden="true" width={92} height={34} className="max-[760px]:hidden" />
           <div className="flex flex-wrap justify-center gap-x-[18px] gap-y-[14px]">
             <Link className="pill titel text-[19px]" href="/work/">
@@ -123,7 +136,9 @@ export default function Startseite() {
       </section>
 
       {/* 5. Trusted by Matcha Land */}
-      <section id="matcha" className="bg-warmweiss">
+      <section id="matcha" className="relative bg-warmweiss">
+        <Pinselkante farbe="warmweiss" />
+        <Pinselkante farbe="warmweiss" seite="unten" />
         <div className={`seite flex flex-col gap-11 ${abschnitt}`}>
           <h2 className={h2}>Trusted by Matcha Land</h2>
           <div className="flex flex-wrap items-center justify-center gap-x-[88px] gap-y-14">
@@ -189,6 +204,10 @@ export default function Startseite() {
 
       {/* 7. Your next ad could be shot here. */}
       <Orte />
+
+      {/* So läuft es ab, danach ein Laufband */}
+      <Ablauf />
+      <Laufband />
 
       {/* 8. Let’s work together */}
       <KontaktBereich />

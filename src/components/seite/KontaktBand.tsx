@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { kontakt } from "@/lib/inhalte";
+import { Pinselkante } from "./Pinselkante";
 
 /** Dunkler Kontakt-Abschnitt am Ende der Unterseiten (aus unterseite-work.html). */
 export function KontaktBand() {
   return (
-    <section id="contact" className="bg-espresso text-butter">
+    <section id="contact" className="relative bg-espresso text-butter">
+      <Pinselkante farbe="espresso" />
       <div className="seite flex flex-wrap items-center justify-between gap-x-14 gap-y-7 pb-[84px] pt-[80px]">
         <div className="flex flex-col gap-3">
           <h2 className="titel text-[length:var(--text-h2)]">Let’s work together</h2>

@@ -1,0 +1,26 @@
+/* eslint-disable @next/next/no-img-element */
+import { pfad } from "@/lib/pfad";
+
+const teile = ["UGC ads", "Founder content", "Photos", "German & English", "Zurich", "Southern Germany", "Available worldwide"];
+
+/** Laufband zwischen zwei Abschnitten. Hält an, wenn die Maus darüber liegt. */
+export function Laufband() {
+  const reihe = (versteckt: boolean) => (
+    <span className="flex flex-none items-center" aria-hidden={versteckt || undefined}>
+      {teile.map((t) => (
+        <span key={t} className="flex items-center">
+          <span className="titel px-6 text-[20px] min-[761px]:text-[24px]">{t}</span>
+          <img src={pfad("/grafik/strich-buendel.svg")} alt="" width={28} height={30} loading="lazy" className="h-[30px] w-[28px]" />
+        </span>
+      ))}
+    </span>
+  );
+  return (
+    <div className="overflow-hidden bg-espresso py-4 text-butter">
+      <div className="laufband">
+        {reihe(false)}
+        {reihe(true)}
+      </div>
+    </div>
+  );
+}

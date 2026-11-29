@@ -1,10 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
-import { Bild } from "@/components/handy/Bild";
-import { HandyRahmen } from "@/components/handy/HandyRahmen";
+import { Anatomie } from "@/components/seite/Anatomie";
 import { Bogen } from "@/components/seite/Bogen";
+import { FeedHandy } from "@/components/seite/FeedHandy";
+import { Kennzahlen } from "@/components/seite/Kennzahlen";
 import { KontaktBand } from "@/components/seite/KontaktBand";
-import { aiLearning } from "@/lib/inhalte";
+import { Pinselkante } from "@/components/seite/Pinselkante";
 import { pfad } from "@/lib/pfad";
 
 // Why UGC? nach unterseite-why-ugc.html. Texte auf Deutsch, wörtlich aus dem Design.
@@ -16,13 +17,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/why-ugc/" },
 };
 
-const gruende = [
-  { zahl: "92%", text: "der Konsument*innen vertrauen Empfehlungen von echten Menschen mehr als klassischer Werbung." },
-  { zahl: "8x", text: "höhere Klickrate bei Anzeigen mit UGC." },
-  { zahl: "50%", text: "sagen, dass UGC-Inhalte ihre Kaufentscheidung beeinflussen." },
-  { zahl: "50%", text: "geringerer CPC im Vergleich zu klassischen Kampagnen." },
-  { zahl: ">2x", text: "mehr Engagement erzielen UGC-Beiträge im Vergleich zu Markeninhalten." },
-];
 
 export default function WhyUgc() {
   return (
@@ -38,22 +32,13 @@ export default function WhyUgc() {
           <Bogen ecke="or" />
           <Bogen ecke="ul" />
           <div className="relative">
-            <HandyRahmen>
-              <Bild
-                basis={aiLearning.poster}
-                breiten={[400, 540, 720]}
-                breite={720}
-                hoehe={1280}
-                sizes="222px"
-                alt="Luca in einem seiner UGC-Videos, mit einem Handmikrofon"
-                wichtig
-              />
-            </HandyRahmen>
+            <FeedHandy alt="Luca in einem seiner UGC-Videos, mit einem Handmikrofon" />
           </div>
         </div>
       </section>
 
-      <section className="bg-lavendel">
+      <section className="relative bg-lavendel">
+        <Pinselkante farbe="lavendel" />
         <div className="seite flex flex-wrap items-center justify-center gap-x-16 gap-y-8 py-[80px] min-[761px]:py-[96px]">
           <img
             src={pfad("/grafik/strich-buendel.svg")}
@@ -73,20 +58,13 @@ export default function WhyUgc() {
         </div>
       </section>
 
-      <section className="seite flex flex-col gap-[52px] py-[80px] min-[761px]:py-[104px]">
-        <h2 className="titel max-w-[760px] text-[length:var(--text-h2)]">Hier sind 5 weitere Gründe für UGC</h2>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-x-14 gap-y-11">
-          {gruende.map((g, i) => (
-            <div key={i} className="flex items-start gap-5">
-              <span
-                className="notiz min-w-[108px] flex-none px-[0.12em] text-[56px] min-[761px]:text-[64px]"
-                style={{ background: "linear-gradient(to top, #FBF7BA 46%, rgba(251,247,186,0) 46%)" }}
-              >
-                {g.zahl}
-              </span>
-              <p className="m-0 pt-[6px] text-[15px]">{g.text}</p>
-            </div>
-          ))}
+      <Anatomie />
+
+      <section className="relative">
+        <Pinselkante farbe="greige" />
+        <div className="seite flex flex-col gap-[52px] py-[80px] min-[761px]:py-[104px]">
+          <h2 className="titel max-w-[760px] text-[length:var(--text-h2)]">Hier sind 5 weitere Gründe für UGC</h2>
+          <Kennzahlen />
         </div>
       </section>
 

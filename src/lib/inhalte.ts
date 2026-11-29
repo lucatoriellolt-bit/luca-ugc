@@ -9,6 +9,8 @@ export type VideoInhalt = {
   kurz: string;
   /** Beschreibung, Work-Seite */
   beschreibung: string;
+  /** Formate, für den Filter auf Work */
+  formate: string[];
   alt: string;
   video: string;
   poster: string;
@@ -24,6 +26,7 @@ export const neobank: VideoInhalt = {
   zeile: "Fintech · talking head + app screens",
   kurz: "Fintech · 30 sec",
   beschreibung: "Talking head with app screens, animated captions and a top-down hook.",
+  formate: ["Talking head"],
   alt: "Neobank spec ad: Luca leaning into the frame, smiling",
   video: video("neobank"),
   poster: poster("neobank"),
@@ -36,6 +39,7 @@ export const supplements: VideoInhalt = {
   zeile: "Health · talking head + product b-roll",
   kurz: "Health · 63 sec",
   beschreibung: "Split-screen hook, talking head and product b-roll.",
+  formate: ["Split-screen", "Talking head"],
   alt: "Supplements spec ad: split screen, Luca with a cold and talking to camera",
   video: video("supplements"),
   poster: poster("supplements"),
@@ -48,6 +52,7 @@ export const aiLearning: VideoInhalt = {
   zeile: "Apps & AI · interview-style talking head",
   kurz: "Apps & AI · 43 sec",
   beschreibung: "Interview-style talking head with a handheld mic and stock b-roll.",
+  formate: ["Interview"],
   alt: "AI learning platform spec ad: Luca with a handheld microphone",
   video: video("ai-learning-platform"),
   poster: poster("ai-learning-platform"),
@@ -60,6 +65,7 @@ export const matchaLand: VideoInhalt = {
   zeile: "Client work · podcast-style ad",
   kurz: "Client work · 68 sec",
   beschreibung: "Podcast-style ad, 68 seconds.",
+  formate: ["Podcast"],
   alt: "Matcha Land podcast ad: Luca with a glass of matcha",
   video: video("matcha-land"),
   poster: poster("matcha-land"),
