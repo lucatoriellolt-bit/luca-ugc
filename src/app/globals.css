@@ -523,3 +523,12 @@ html {
     transition: none;
   }
 }
+
+/* Hero: Bühne und Beschriftung sollen ohne Scrollen ins Fenster passen.
+   Stehen Text und Handys nebeneinander (ab 996 px), richtet sich die Bühnenbreite nach der Fensterhöhe:
+   Fensterhöhe minus Leiste (82), Abstände (28 + 14 + 24) und Beschriftung (58), geteilt durch das Seitenverhältnis 0.93. */
+@media (min-width: 996px) {
+  .hero-buehne {
+    max-width: min(760px, max(360px, calc((100svh - 212px) / 0.93)));
+  }
+}

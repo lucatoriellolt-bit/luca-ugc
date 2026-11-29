@@ -4,14 +4,15 @@ import Link from "next/link";
 import { VideoHandy } from "@/components/handy/VideoHandy";
 import { Bogen, type Ecke } from "@/components/seite/Bogen";
 import { KontaktBand } from "@/components/seite/KontaktBand";
+import { Orte } from "@/components/seite/Orte";
 import { matchaLand, specAds } from "@/lib/inhalte";
 import { pfad } from "@/lib/pfad";
 
-// Work nach unterseite-work.html. Texte wörtlich aus dem Design.
+// Work: Texte aus unterseite-work.html. Der Kopf ist neu aufgebaut: Seitentitel und Matcha Land teilen sich einen Abschnitt.
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "UGC ads by Luca Toriello: Matcha Land, Neobank, Supplements and an AI learning platform. Tap a phone to watch.",
+  description: "UGC ads by Luca Toriello: Matcha Land, Neobank, Supplements and an AI learning platform.",
   alternates: { canonical: "/work/" },
 };
 
@@ -20,24 +21,31 @@ const ecken: Ecke[] = ["ol", "ur", "or"];
 export default function Work() {
   return (
     <>
+      {/* Seitentitel und Kundenarbeit Matcha Land in einem Abschnitt: links Titel und Text, rechts das Handy gross */}
       <header id="top" className="bg-lavendel">
-        <div className="seite flex flex-wrap items-end justify-between gap-x-14 gap-y-4 pb-[60px] pt-[64px]">
-          <h1 className="titel text-[length:var(--text-seite)]">My work</h1>
-          <p className="m-0 max-w-[460px]">Tap a phone to watch.</p>
-        </div>
-      </header>
+        <div className="seite grid grid-cols-1 items-center gap-x-[72px] gap-y-10 pb-[72px] pt-[48px] min-[900px]:grid-cols-[minmax(0,1fr)_auto] min-[900px]:gap-y-9 min-[900px]:pb-[96px] min-[900px]:pt-[80px]">
+          <h1 className="titel text-[length:var(--text-seite)] min-[900px]:col-start-1 min-[900px]:row-start-1 min-[900px]:self-end">My work</h1>
 
-      {/* Kundenarbeit: Matcha Land */}
-      <section id="matcha" className="bg-warmweiss">
-        <div className="seite flex flex-wrap items-center justify-center gap-x-20 gap-y-12 py-[80px] min-[761px]:py-[96px]">
-          <div className="relative mx-[26px] min-w-[200px] flex-[0_1_250px]">
+          <div
+            id="matcha"
+            className="relative mx-auto w-[min(290px,70vw)] min-[900px]:col-start-2 min-[900px]:row-span-2 min-[900px]:row-start-1 min-[900px]:mx-[70px] min-[900px]:w-[clamp(280px,25vw,340px)]"
+          >
+            <img
+              src={pfad("/grafik/schwung-breit.svg")}
+              alt=""
+              aria-hidden="true"
+              width={706}
+              height={593}
+              className="pointer-events-none absolute left-[-48%] top-[14%] h-auto w-[196%] max-w-none"
+            />
             <Bogen ecke="ol" />
             <Bogen ecke="ur" />
             <div className="relative">
-              <VideoHandy video={matchaLand} sizes="232px" wichtig />
+              <VideoHandy video={matchaLand} sizes="(max-width: 899px) 66vw, 320px" wichtig />
             </div>
           </div>
-          <div className="flex min-w-0 max-w-[640px] flex-[999_1_420px] flex-col items-start gap-5">
+
+          <div className="flex max-w-[600px] flex-col items-start gap-5 min-[900px]:col-start-1 min-[900px]:row-start-2 min-[900px]:self-start">
             <span className="rounded-full bg-espresso px-[14px] py-1 text-[13px] font-bold text-butter">Client work</span>
             <h2 className="titel text-[length:var(--text-h2)]">Matcha Land</h2>
             <p className="m-0">
@@ -55,7 +63,7 @@ export default function Work() {
             </div>
           </div>
         </div>
-      </section>
+      </header>
 
       {/* Drei Spec Ads und ein freier Platz */}
       <section id="work" className="seite flex flex-col gap-14 py-[80px] min-[761px]:py-[104px]">
@@ -91,6 +99,9 @@ export default function Work() {
           </div>
         </div>
       </section>
+
+      {/* Orte, an denen gedreht werden kann */}
+      <Orte />
 
       <KontaktBand />
     </>

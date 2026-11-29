@@ -38,11 +38,6 @@ export default function Impressum() {
       <h2>Verantwortlich für den Inhalt</h2>
       <p>Luca Toriello, Anschrift wie oben.</p>
 
-      <h2>Hinweis zu den gezeigten Arbeiten</h2>
-      <p>
-        Die mit „Spec ad“ gekennzeichneten Videos sind freie Arbeiten ohne Auftrag. Sie zeigen, wie eine Anzeige für eine Marke dieser Branche aussehen könnte. Die Arbeit für Matcha Land ist eine Kundenarbeit.
-      </p>
-
       <h2>Urheberrecht</h2>
       <p>Die Inhalte dieser Website (Texte, Fotos, Videos, Grafiken) sind urheberrechtlich geschützt. Eine Verwendung ist nur mit meiner vorherigen Zustimmung erlaubt.</p>
 

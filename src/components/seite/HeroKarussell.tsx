@@ -67,7 +67,7 @@ export function HeroKarussell() {
   const zurueck = useCallback((fokus = false) => wechseln((aktiv + ANZAHL - 1) % ANZAHL, fokus), [aktiv, wechseln]);
 
   return (
-    <div className="flex w-full flex-col items-center gap-6">
+    <div className="flex w-full flex-col items-center gap-[14px]">
       <div
         className="karussell"
         data-takt={takt}
@@ -183,12 +183,14 @@ export function HeroKarussell() {
       <div
         aria-live="polite"
         aria-hidden={!spielt}
-        className="karussell-text flex min-h-[92px] flex-col items-center gap-[6px] text-center"
+        className="karussell-text flex min-h-[58px] flex-col items-center gap-1 text-center"
         style={{ opacity: spielt ? 1 : 0, transform: `translateY(${spielt ? 0 : 10}px)` }}
       >
-        <span className="titel text-[24px]">{aktuelles.name}</span>
-        <span className="text-[14px]">{aktuelles.zeile}</span>
-        <span className="mt-1 rounded-full border-[1.5px] border-espresso px-3 py-[2px] text-[13px]">Spec ad</span>
+        <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <span className="titel text-[20px]">{aktuelles.name}</span>
+          <span className="rounded-full border-[1.5px] border-espresso px-[10px] py-[1px] text-[12px]">Spec ad</span>
+        </span>
+        <span className="text-[13px]">{aktuelles.zeile}</span>
       </div>
     </div>
   );

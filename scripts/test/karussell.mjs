@@ -142,7 +142,9 @@ async function lauf(name, viewport, mobil) {
     const v = document.querySelector(".karussell video");
     v.currentTime = v.duration - 0.4;
   });
-  await sleep(1500);
+  // übers Netz muss das Ende erst nachgeladen werden: bis zu 10 s auf das Videoende warten
+  await page.waitForFunction(() => document.querySelector(".karussell video")?.dataset.sichtbar === "false", null, { timeout: 10000 }).catch(() => {});
+  await sleep(500);
   s = await zustand(page);
   ok("Am Videoende: zurück zum Startbild, Play-Knopf da, Text aus", s.video.paused && s.video.sichtbar === "false" && s.text.opacity === "0" && s.plaetze.find((p) => p.platz === "mitte").play === "1", JSON.stringify(s.video));
 

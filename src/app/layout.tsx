@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     title: "Luca Toriello – UGC Creator",
     description: "I create stories around products. UGC creator based in Zurich and Southern Germany. Content in German and English.",
     locale: "en_US",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "ugc by Luca Toriello: three phones showing spec ads" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "ugc by Luca Toriello: three phones with UGC videos" }],
   },
   twitter: {
     card: "summary_large_image",

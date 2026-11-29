@@ -50,7 +50,7 @@ export default function Startseite() {
             <img src={pfad("/grafik/pfeil-rechts.svg")} alt="" aria-hidden="true" width={92} height={40} className="flex-none" />
           </div>
         </div>
-        <div className="mx-auto min-w-0 max-w-[760px] flex-[2_1_560px]">
+        <div className="hero-buehne mx-auto min-w-0 max-w-[760px] flex-[2_1_560px]">
           <HeroKarussell />
         </div>
       </header>

@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IchFotos } from "@/components/seite/IchFotos";
 import { KontaktBand } from "@/components/seite/KontaktBand";
-import { Orte } from "@/components/seite/Orte";
 
-// About: „Why work with me?“ ausführlicher, Equipment, Sprachen, Standorte, „Your next ad could be shot here“.
+// About: „Why work with me?“, Equipment, Sprachen, Standorte. Die Ortsbilder stehen auf Work und der Startseite.
 // Es steht nur drin, was aus der Design-Vorlage bekannt ist. Alles Weitere ist als Platzhalter markiert.
 
 export const metadata: Metadata = {
@@ -120,7 +119,6 @@ export default function About() {
         </article>
       </section>
 
-      <Orte />
       <KontaktBand />
     </>
   );

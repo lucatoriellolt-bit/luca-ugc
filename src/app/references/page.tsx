@@ -67,7 +67,6 @@ export default function References() {
                 </div>
               ))}
             </dl>
-            <p className="m-0 text-[14px]">Tap the phone to watch the ad.</p>
           </div>
         </div>
       </section>
