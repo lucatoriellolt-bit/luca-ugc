@@ -69,3 +69,7 @@ public/_referenz/
 /CLAUDE.md
 /.agents/
 /.claude/
+
+# Vorschlagsseite (nur lokal, nicht Teil der Website)
+/src/app/%5Fvorschlaege/
+/src/components/vorschlaege/
