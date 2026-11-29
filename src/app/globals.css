@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Lokale Arbeitsseiten (Referenz, Vorschläge) liegen nicht im Repository. Tailwind überspringt ignorierte
+   Ordner, deshalb sind sie hier ausdrücklich angemeldet. Fehlen die Ordner, passiert nichts. */
+@source "../components/referenz";
+@source "../components/vorschlaege";
+@source "./%5Freferenz";
+@source "./%5Fvorschlaege";
+
 /*
  * Design-System „ugc by Luca Toriello“
  * Aufbau und Maße: ~/Desktop/Website Design Vorlage (DESIGN.md)
