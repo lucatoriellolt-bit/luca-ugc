@@ -585,25 +585,6 @@ html {
   animation-play-state: paused;
 }
 
-/* Status-Punkt */
-@keyframes puls {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgb(46 160 90 / 0.5);
-  }
-  60% {
-    box-shadow: 0 0 0 8px rgb(46 160 90 / 0);
-  }
-}
-.status-punkt {
-  width: 9px;
-  height: 9px;
-  flex: none;
-  border-radius: 50%;
-  background: #2ea05a;
-  animation: puls 2.4s ease-out infinite;
-}
-
 /* Kennzahlen als Grafik */
 .punktfeld {
   display: grid;
@@ -919,7 +900,6 @@ html.zeiger-aktiv .handy-knopf {
 
 @media (prefers-reduced-motion: reduce) {
   .laufband,
-  .status-punkt,
   .stempel-ring,
   .karussell-platz .handy-knopf > .handy,
   .hero-schwung {

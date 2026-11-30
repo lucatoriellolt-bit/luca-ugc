@@ -1,4 +1,4 @@
-// Prüft die ergänzten Bausteine: Status, Untertitel-Titel, Ablauf, Laufband, Stapel, Kennzahlen, Feed,
+// Prüft die ergänzten Bausteine: Untertitel-Titel, Ablauf, Laufband, Stapel, Kennzahlen, Feed,
 // Anatomie, Filter, FAQ, Mauszeiger. Aufruf: node scripts/test/bausteine.mjs [http://localhost:3210]
 import { chromium } from "playwright-core";
 import { texteFuer } from "./sprache.mjs";
@@ -25,8 +25,6 @@ for (const [name, viewport] of [["desktop", { width: 1440, height: 900 }], ["mob
   // ---- Startseite ----
   await page.goto(URL + "/", { waitUntil: "networkidle" });
   await sleep(400);
-  const status = await page.locator("#top").getByText(new RegExp(`${T.ort} · \\d\\d:\\d\\d`)).count();
-  ok("Status zeigt die Ortszeit in Zürich", status === 1);
   ok("Überschrift bleibt eine einzige h1 mit vollem Text", (await page.locator("h1").innerText()).replace(/\s+/g, " ").toLowerCase() === T.h1);
   const markiert = await page.waitForFunction(() => !!document.querySelector('h1 .wort[data-an="true"]'), null, { timeout: 4000 }).then(() => true).catch(() => false);
   ok("Überschrift wird Wort für Wort markiert", markiert);

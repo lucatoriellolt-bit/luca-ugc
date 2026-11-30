@@ -21,7 +21,6 @@ const en = {
   fuss: { impressum: "Legal notice", datenschutz: "Privacy" },
   video: { play: "Play the", pause: "Pause the", nachVorn: "Bring the", video: "video", nachVornEnde: "video to the front", karussell: "Videos. Use the arrow keys to switch phones, Enter to play.", specAd: "Spec ad" },
   whatsapp: "Chat with Luca on WhatsApp",
-  status: { offen: "Open for new projects", ort: "Zurich" },
   start: {
     hallo: "Hi, I’m Luca.",
     h1: "I create stories around products.",
@@ -269,7 +268,6 @@ const de: typeof en = {
   fuss: { impressum: "Impressum", datenschutz: "Datenschutz" },
   video: { play: "Video abspielen:", pause: "Video pausieren:", nachVorn: "Nach vorn holen:", video: "", nachVornEnde: "", karussell: "Videos. Mit den Pfeiltasten wechselst du das Handy, mit Enter startest du das Video.", specAd: "Spec Ad" },
   whatsapp: "Luca auf WhatsApp schreiben",
-  status: { offen: "Offen für neue Projekte", ort: "Zürich" },
   start: {
     hallo: "Hi, ich bin Luca.",
     h1: "Ich erzähle Geschichten rund um Produkte.",

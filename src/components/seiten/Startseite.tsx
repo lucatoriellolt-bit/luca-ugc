@@ -11,7 +11,6 @@ import { Kringel } from "@/components/seite/Kringel";
 import { Laufband } from "@/components/seite/Laufband";
 import { Orte } from "@/components/seite/Orte";
 import { Pinselkante } from "@/components/seite/Pinselkante";
-import { Status } from "@/components/seite/Status";
 import { UntertitelTitel } from "@/components/seite/UntertitelTitel";
 import { inhalte } from "@/lib/inhalte";
 import { pfad } from "@/lib/pfad";
@@ -32,7 +31,6 @@ export function Startseite({ sprache }: { sprache: Sprache }) {
       {/* 2. Hero */}
       <header id="top" className="seite flex flex-wrap items-center gap-x-14 gap-y-10 pb-6 pt-5 min-[761px]:pt-7">
         <div className="relative z-[5] flex min-w-0 max-w-[420px] flex-[1_1_300px] flex-col items-start gap-[18px]">
-          <Status sprache={sprache} />
           <span className="notiz text-[36px]">{t.start.hallo}</span>
           <UntertitelTitel className="titel text-[length:var(--text-h1)]" text={t.start.h1} />
           <p className="m-0 text-[15px]">{t.start.lead}</p>
