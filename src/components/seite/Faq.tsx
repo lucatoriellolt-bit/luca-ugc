@@ -1,21 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import { texte, type Sprache } from "@/lib/texte";
 
-// Nur Antworten, die schon an anderer Stelle der Seite stehen.
-const fragen = [
-  { f: "What can I request?", a: "UGC videos, founder content and photos." },
-  { f: "Which languages do you shoot in?", a: "German and English, with multilingual localization for brands looking to reach audiences across Europe and beyond." },
-  { f: "Where are you based?", a: "Zurich and Southern Germany. Available worldwide." },
-  { f: "How fast do you reply?", a: "Within a day, by e-mail, WhatsApp or the form." },
-  { f: "Who scripts and edits the videos?", a: "I do. My spec ads are scripted, shot & edited by me." },
-];
+// Nur Antworten, die schon an anderer Stelle der Seite stehen (siehe texte.ts).
 
-export function Faq() {
+export function Faq({ sprache = "en" }: { sprache?: Sprache }) {
+  const t = texte[sprache].faq;
+  const fragen = t.fragen;
   const [offen, setOffen] = useState(0);
   return (
     <section className="seite flex flex-col gap-8 py-[80px] min-[761px]:py-[104px]">
-      <h2 className="titel text-[length:var(--text-h2)]">Good to know</h2>
+      <h2 className="titel text-[length:var(--text-h2)]">{t.titel}</h2>
       <div className="flex max-w-[760px] flex-col">
         {fragen.map((q, i) => (
           <div key={q.f} className="border-b-2 border-espresso/10">

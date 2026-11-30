@@ -1,11 +1,13 @@
 // Prüft das Einblenden beim Scrollen und den weichen Seitenwechsel und nimmt einen Scroll-Durchlauf auf.
 // Aufruf: node scripts/test/uebergaenge.mjs [http://localhost:3210]
 import { chromium } from "playwright-core";
+import { texteFuer } from "./sprache.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const URL = (process.argv[2] ?? "http://localhost:3210").replace(/\/$/, "");
+const T = texteFuer(URL);
 const OUT = path.resolve(import.meta.dirname, "../../.cache/uebergaenge");
 await fs.rm(OUT, { recursive: true, force: true });
 await fs.mkdir(path.join(OUT, "bilder"), { recursive: true });
@@ -67,11 +69,11 @@ for (const [name, viewport] of [["desktop", { width: 1440, height: 900 }], ["mob
 
   // Seitenwechsel
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Work", exact: true }).click();
+  await page.getByRole("navigation", { name: T.navHaupt }).getByRole("link", { name: T.navWork, exact: true }).click();
   await page.waitForURL("**/work/");
   await sleep(120);
   const wechsel = await page.evaluate(() => {
-    const e = document.querySelector("main > .seitenwechsel");
+    const e = document.querySelector("main .seitenwechsel");
     return e ? getComputedStyle(e).animationName : "";
   });
   ok("Seitenwechsel blendet weich ein", wechsel === "seitenwechsel", wechsel || "keine Animation");

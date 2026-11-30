@@ -1,10 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import { pfad } from "@/lib/pfad";
+import { texte, type Sprache } from "@/lib/texte";
 
-const teile = ["UGC ads", "Founder content", "Photos", "German & English", "Zurich", "Southern Germany", "Available worldwide"];
 
 /** Laufband zwischen zwei Abschnitten. Hält an, wenn die Maus darüber liegt. */
-export function Laufband() {
+export function Laufband({ sprache = "en" }: { sprache?: Sprache }) {
+  const teile = texte[sprache].laufband;
   const reihe = (versteckt: boolean) => (
     <span className="flex flex-none items-center" aria-hidden={versteckt || undefined}>
       {teile.map((t) => (

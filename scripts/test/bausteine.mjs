@@ -1,7 +1,9 @@
 // Prüft die ergänzten Bausteine: Status, Untertitel-Titel, Ablauf, Laufband, Stapel, Kennzahlen, Feed,
 // Anatomie, Filter, FAQ, Mauszeiger. Aufruf: node scripts/test/bausteine.mjs [http://localhost:3210]
 import { chromium } from "playwright-core";
+import { texteFuer } from "./sprache.mjs";
 const URL = (process.argv[2] ?? "http://localhost:3210").replace(/\/$/, "");
+const T = texteFuer(URL);
 let fehler = 0;
 const ok = (n, b, i = "") => { if (!b) fehler++; console.log(`${b ? "  ok  " : "FEHLER"} ${n}${i ? "  (" + i + ")" : ""}`); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -23,9 +25,9 @@ for (const [name, viewport] of [["desktop", { width: 1440, height: 900 }], ["mob
   // ---- Startseite ----
   await page.goto(URL + "/", { waitUntil: "networkidle" });
   await sleep(400);
-  const status = await page.locator("#top").getByText(/Zurich · \d\d:\d\d/).count();
+  const status = await page.locator("#top").getByText(new RegExp(`${T.ort} · \\d\\d:\\d\\d`)).count();
   ok("Status zeigt die Ortszeit in Zürich", status === 1);
-  ok("Überschrift bleibt eine einzige h1 mit vollem Text", (await page.locator("h1").innerText()).replace(/\s+/g, " ").toLowerCase() === "i create stories around products.");
+  ok("Überschrift bleibt eine einzige h1 mit vollem Text", (await page.locator("h1").innerText()).replace(/\s+/g, " ").toLowerCase() === T.h1);
   const markiert = await page.waitForFunction(() => !!document.querySelector('h1 .wort[data-an="true"]'), null, { timeout: 4000 }).then(() => true).catch(() => false);
   ok("Überschrift wird Wort für Wort markiert", markiert);
   await sleep(3200);
@@ -69,15 +71,15 @@ for (const [name, viewport] of [["desktop", { width: 1440, height: 900 }], ["mob
   await sleep(2900);
   const feedNachher = await page.evaluate(() => document.querySelector(".feed").style.transform);
   ok("Feed im Handy läuft weiter", feedVorher !== feedNachher, `${feedVorher} -> ${feedNachher}`);
-  await page.locator("h2", { hasText: "So ist eine UGC-Anzeige aufgebaut" }).scrollIntoViewIfNeeded();
+  await page.locator("h2", { hasText: T.anatomie }).scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy(0, 300));
   await sleep(600);
   const teil1 = await page.locator('[role="tab"][aria-selected="true"]').getAttribute("aria-label");
   await sleep(3100);
   const teil2 = await page.locator('[role="tab"][aria-selected="true"]').getAttribute("aria-label");
   ok("Anatomie läuft von selbst weiter", teil1 !== teil2, `${teil1} -> ${teil2}`);
-  await page.getByRole("tab", { name: "Beweis" }).click();
-  ok("Anatomie: Abschnitt anklickbar", (await page.locator('[role="tab"][aria-selected="true"]').getAttribute("aria-label")) === "Beweis" && (await page.getByText("Zeigen statt behaupten").count()) === 1);
+  await page.getByRole("tab", { name: T.beweis }).click();
+  ok("Anatomie: Abschnitt anklickbar", (await page.locator('[role="tab"][aria-selected="true"]').getAttribute("aria-label")) === T.beweis && (await page.getByText(T.beweisText).count()) === 1);
   await durchscrollen(page);
   await sleep(1700);
   const zahlen = await page.evaluate(() => ({
@@ -94,21 +96,21 @@ for (const [name, viewport] of [["desktop", { width: 1440, height: 900 }], ["mob
   await page.getByRole("button", { name: "Interview", exact: true }).click();
   await sleep(500);
   const gefiltert = await page.evaluate(() => [...document.querySelectorAll(".filter-ziel")].map((f) => `${f.querySelector(".titel").textContent}:${f.dataset.aus}`).join(" "));
-  ok("Filter „Interview“ hebt nur das passende Video hervor", gefiltert === "Neobank:true Supplements:true AI learning platform:false", gefiltert);
-  await page.getByRole("button", { name: "All", exact: true }).click();
+  ok("Filter „Interview“ hebt nur das passende Video hervor", gefiltert === `Neobank:true Supplements:true ${T.ki}:false`, gefiltert);
+  await page.getByRole("button", { name: T.alle, exact: true }).click();
   ok("Filter „All“ zeigt wieder alle", (await page.locator('.filter-ziel[data-aus="true"]').count()) === 0);
   ok("Format steht an jedem Video", (await page.locator(".filter-ziel .bg-butter").count()) === 4);
 
   // ---- About, Contact ----
   await page.goto(URL + "/about/", { waitUntil: "networkidle" });
-  ok("About: drei Leistungen mit Anfrage-Knopf", (await page.getByRole("link", { name: "Request", exact: true }).count()) === 3);
+  ok("About: drei Leistungen mit Anfrage-Knopf", (await page.getByRole("link", { name: T.anfragen, exact: true }).count()) === 3);
   await page.goto(URL + "/contact/", { waitUntil: "networkidle" });
-  const erste = page.getByRole("button", { name: "What can I request?" });
-  const zweite = page.getByRole("button", { name: "Where are you based?" });
+  const erste = page.getByRole("button", { name: T.faq1 });
+  const zweite = page.getByRole("button", { name: T.faq3 });
   ok("FAQ: erste Frage ist offen", (await erste.getAttribute("aria-expanded")) === "true");
   await zweite.click();
   await sleep(400);
-  ok("FAQ: Klick öffnet die Frage und schliesst die andere", (await zweite.getAttribute("aria-expanded")) === "true" && (await erste.getAttribute("aria-expanded")) === "false" && (await page.getByText("Zurich and Southern Germany. Available worldwide.").isVisible()));
+  ok("FAQ: Klick öffnet die Frage und schliesst die andere", (await zweite.getAttribute("aria-expanded")) === "true" && (await erste.getAttribute("aria-expanded")) === "false" && (await page.getByText(T.faq3a).isVisible()));
   ok("Keine Fehler in der Konsole", fehlerKonsole.length === 0, fehlerKonsole.slice(0, 2).join(" | "));
   await ctx.close();
 }

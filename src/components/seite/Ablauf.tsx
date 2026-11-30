@@ -1,29 +1,26 @@
 "use client";
 
+import { texte, type Sprache } from "@/lib/texte";
 import { useImBild } from "./imBild";
 import { Pinselkante } from "./Pinselkante";
 import { Zeichenpfeil } from "./Zeichenpfeil";
 
-const schritte = [
-  { n: "01", t: "Send your request", s: "Tell me about your product and what you need." },
-  { n: "02", t: "We plan it", s: "I reply within a day. We agree on idea and format." },
-  { n: "03", t: "I script, shoot & edit", s: "Scripted, shot & edited by me." },
-  { n: "04", t: "You get your video", s: "Ready for your channels and ads." },
-];
 
 /** So läuft es ab: vier Schritte, die Pfeile zeichnen sich beim Scrollen. */
-export function Ablauf() {
+export function Ablauf({ sprache = "en" }: { sprache?: Sprache }) {
+  const t = texte[sprache].ablauf;
+  const schritte = t.schritte;
   const { ref, attrs } = useImBild<HTMLDivElement>(0.25);
   return (
     <section className="relative bg-warmweiss">
       <Pinselkante farbe="warmweiss" />
       <div className="seite flex flex-col gap-12 py-[80px] min-[761px]:py-[104px]">
-        <h2 className="titel text-[length:var(--text-h2)]">How it works</h2>
+        <h2 className="titel text-[length:var(--text-h2)]">{t.titel}</h2>
         <div ref={ref} {...attrs} className="grid grid-cols-1 gap-x-4 gap-y-8 min-[900px]:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] min-[900px]:items-start">
           {schritte.map((s, i) => (
-            <div key={s.n} className="contents">
+            <div key={s.t} className="contents">
               <div className="aufbau flex flex-col gap-2" style={{ transitionDelay: `${i * 240}ms` }}>
-                <span className="notiz text-[44px]">{s.n}</span>
+                <span className="notiz text-[44px]">0{i + 1}</span>
                 <h3 className="titel text-[21px]">{s.t}</h3>
                 <p className="m-0 max-w-[300px] text-[15px]">{s.s}</p>
               </div>

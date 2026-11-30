@@ -15,8 +15,7 @@ export function Mauszeiger() {
         el.dataset.an = "false";
         return;
       }
-      const label = knopf.getAttribute("aria-label") ?? "";
-      el.textContent = label.startsWith("Pause") ? "pause" : label.startsWith("Play") ? "play" : "view";
+      el.textContent = knopf.getAttribute("data-zeiger") ?? "play";
       el.style.setProperty("--x", `${e.clientX}px`);
       el.style.setProperty("--y", `${e.clientY}px`);
       el.dataset.an = "true";

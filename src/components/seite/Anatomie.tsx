@@ -4,27 +4,27 @@
 import { useEffect, useState } from "react";
 import { HandyRahmen } from "@/components/handy/HandyRahmen";
 import { pfad } from "@/lib/pfad";
+import { texte, type Sprache } from "@/lib/texte";
 import { ohneBewegung, useImBild } from "./imBild";
 import { Pinselkante } from "./Pinselkante";
 
-const teile = [
-  { t: "Hook", text: "Eine ungewohnte Perspektive von oben und eine konkrete Zahl. Der Daumen bleibt stehen.", breite: 3 },
-  { t: "Problem", text: "Eine Situation, die die Zielgruppe von sich selbst kennt.", breite: 6 },
-  { t: "Lösung", text: "Der Wechsel wird erzählt, wie man es einem Freund erzählt.", breite: 6 },
-  { t: "Beweis", text: "Die App im Bild. Zeigen statt behaupten.", breite: 9 },
-  { t: "Call to action", text: "Eine klare, lockere Aufforderung zum Ausprobieren.", breite: 6 },
-];
+const breiten = [3, 6, 6, 9, 6];
+// Standbilder der fünf Teile: Hook bis Beweis aus der Neobank-Anzeige, der Call to Action aus der Anzeige für die KI-Lernplattform.
+const bilder = ["neobank-1", "neobank-2", "neobank-3", "neobank-4", "ai-learning-platform-5"];
+
 const DAUER = 2800;
 
 /** Zeigt an Lucas Neobank-Video, wie eine UGC-Anzeige aufgebaut ist. Läuft von selbst, die Abschnitte sind anklickbar. */
-export function Anatomie() {
+export function Anatomie({ sprache = "en" }: { sprache?: Sprache }) {
+  const t = texte[sprache].why.anatomie;
+  const teile = t.teile;
   const { ref, da } = useImBild<HTMLDivElement>(0.35);
   const [i, setI] = useState(0);
   useEffect(() => {
     if (!da || ohneBewegung()) return;
     const t = window.setInterval(() => setI((x) => (x + 1) % teile.length), DAUER);
     return () => window.clearInterval(t);
-  }, [da]);
+  }, [da, teile.length]);
   return (
     <section className="relative bg-warmweiss">
       <Pinselkante farbe="warmweiss" />
@@ -32,14 +32,14 @@ export function Anatomie() {
         <div className="w-[210px] flex-none">
           <HandyRahmen>
             {teile.map((a, n) => (
-              <img key={a.t} className="bildwechsel" src={pfad(`/images/anatomie/neobank-${n + 1}.webp`)} alt={n === i ? `Standbild aus dem Abschnitt ${a.t}` : ""} loading="lazy" decoding="async" width={400} height={711} style={{ opacity: n === i ? 1 : 0 }} />
+              <img key={a.t} className="bildwechsel" src={pfad(`/images/anatomie/${bilder[n]}.webp`)} alt={n === i ? `${t.bild} ${a.t}` : ""} loading="lazy" decoding="async" width={400} height={711} style={{ opacity: n === i ? 1 : 0 }} />
             ))}
           </HandyRahmen>
         </div>
         <div className="flex min-w-[min(280px,100%)] max-w-[560px] flex-1 flex-col gap-5">
-          <h2 className="titel text-[clamp(28px,3vw,40px)]">So ist eine UGC-Anzeige aufgebaut</h2>
-          <p className="m-0">Am Beispiel meiner Neobank-Anzeige. Fünf Teile, jeder hat eine Aufgabe.</p>
-          <div className="flex gap-[6px]" role="tablist" aria-label="Teile der Anzeige">
+          <h2 className="titel text-[clamp(28px,3vw,40px)]">{t.titel}</h2>
+          <p className="m-0">{t.text}</p>
+          <div className="flex gap-[6px]" role="tablist" aria-label={t.liste}>
             {teile.map((a, n) => (
               <button
                 key={a.t}
@@ -50,7 +50,7 @@ export function Anatomie() {
                 className="segment"
                 data-fertig={n < i}
                 data-laeuft={da && n === i}
-                style={{ ["--breite" as string]: a.breite, ["--dauer" as string]: `${DAUER}ms` }}
+                style={{ ["--breite" as string]: breiten[n], ["--dauer" as string]: `${DAUER}ms` }}
                 onClick={() => setI(n)}
               />
             ))}

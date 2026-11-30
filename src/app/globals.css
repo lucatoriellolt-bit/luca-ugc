@@ -6,6 +6,8 @@
 @source "../components/vorschlaege";
 @source "./%5Freferenz";
 @source "./%5Fvorschlaege";
+@source "../components/vorschau";
+@source "./%5Fvorschau";
 
 /*
  * Design-System „ugc by Luca Toriello“

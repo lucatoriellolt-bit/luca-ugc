@@ -1,11 +1,13 @@
 // Prüft das Hero-Karussell im echten Browser (Desktop und Handy-Breite) und nimmt es auf.
 // Voraussetzung: Dev-Server läuft. Aufruf: node scripts/test/karussell.mjs [http://localhost:3210]
 import { chromium } from "playwright-core";
+import { texteFuer } from "./sprache.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const URL = process.argv[2] ?? "http://localhost:3210";
+const T = texteFuer(URL);
 const OUT = path.resolve(import.meta.dirname, "../../.cache/karussell");
 await fs.rm(OUT, { recursive: true, force: true });
 await fs.mkdir(OUT, { recursive: true });
@@ -20,7 +22,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const zustand = (page) =>
   page.evaluate(() => {
     const plaetze = [...document.querySelectorAll(".karussell-platz")].map((p) => ({
-      name: p.querySelector("img")?.alt.split(" spec ad")[0],
+      name: ((src) => (src.includes("neobank") ? "Neobank" : src.includes("supplements") ? "Supplements" : src.includes("ai-learning") ? "AI learning platform" : src))(p.querySelector("img")?.getAttribute("src") ?? ""),
       platz: p.dataset.platz,
       z: getComputedStyle(p).zIndex,
       label: p.querySelector("button").getAttribute("aria-label"),
@@ -115,7 +117,7 @@ async function lauf(name, viewport, mobil) {
   ok("Tap Mitte: Video spielt im Handy", s.video && !s.video.paused && s.video.t > 0.3, JSON.stringify(s.video));
   ok("Mit Ton", s.video && !s.video.muted && s.video.volume === 1);
   ok("Play-Knopf ausgeblendet", s.plaetze.find((p) => p.platz === "mitte").play === "0");
-  ok("Titel, Kategorie und Spec ad eingeblendet", s.text.opacity === "1" && s.text.inhalt.includes("Supplements") && s.text.inhalt.includes("Spec ad"), s.text.inhalt);
+  ok("Titel, Kategorie und Spec ad eingeblendet", s.text.opacity === "1" && s.text.inhalt.includes("Supplements") && s.text.inhalt.toLowerCase().includes("spec ad"), s.text.inhalt);
   ok("Geladen wurde nur das mittlere Video", [...new Set(mp4)].join() === "supplements.mp4", [...new Set(mp4)].join());
   ok("Kein Springen im Layout beim Abspielen", JSON.stringify(s.buehne) === JSON.stringify(start.buehne) && s.seitenhoehe === start.seitenhoehe, `${JSON.stringify(start.buehne)} ${start.seitenhoehe} -> ${JSON.stringify(s.buehne)} ${s.seitenhoehe}`);
   await foto("02-spielt");
@@ -155,7 +157,7 @@ async function lauf(name, viewport, mobil) {
   await sleep(900);
   s = await zustand(page);
   const fokusLabel = await page.evaluate(() => document.activeElement?.getAttribute("aria-label"));
-  ok("Pfeil rechts: nächstes Handy in der Mitte, Fokus folgt", s.mitte === "Supplements" && fokusLabel === "Play the Supplements video", `${s.mitte}, Fokus: ${fokusLabel}`);
+  ok("Pfeil rechts: nächstes Handy in der Mitte, Fokus folgt", s.mitte === "Supplements" && fokusLabel === T.play("Supplements"), `${s.mitte}, Fokus: ${fokusLabel}`);
   const umriss = await page.evaluate(() => {
     const cs = getComputedStyle(document.activeElement);
     return `${cs.outlineStyle} ${cs.outlineWidth}`;

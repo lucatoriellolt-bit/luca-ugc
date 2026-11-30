@@ -1,0 +1,8 @@
+import { DatenschutzSeite } from "@/components/seiten/DatenschutzSeite";
+import { seitenMeta } from "@/lib/meta";
+
+export const metadata = seitenMeta("de", "datenschutz", "/datenschutz/");
+
+export default function Seite() {
+  return <DatenschutzSeite sprache="de" />;
+}

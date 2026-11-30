@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/referenz-entfernen.mjs",
+    "build": "next build && node scripts/referenz-entfernen.mjs && node scripts/sprache-setzen.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { texte, type Sprache } from "@/lib/texte";
 import { ohneBewegung, useImBild } from "./imBild";
 
 function useZaehler(ziel: number, aktiv: boolean, dauer = 1100) {
@@ -25,7 +26,8 @@ const zahl = "notiz marker text-[52px] min-[761px]:text-[60px]";
 const text = "m-0 pt-2 text-[15px]";
 
 /** Die fünf Kennzahlen als kleine Diagramme, die sich beim Scrollen aufbauen. Texte wörtlich aus dem Design. */
-export function Kennzahlen() {
+export function Kennzahlen({ sprache = "en" }: { sprache?: Sprache }) {
+  const z = texte[sprache].why.zahlen;
   const { ref, attrs, da } = useImBild<HTMLDivElement>(0.2);
   const a = useZaehler(92, da);
   const b = useZaehler(8, da, 900);
@@ -40,7 +42,7 @@ export function Kennzahlen() {
         </div>
         <div>
           <span className={zahl}>{a}%</span>
-          <p className={text}>der Konsument*innen vertrauen Empfehlungen von echten Menschen mehr als klassischer Werbung.</p>
+          <p className={text}>{z[0]}</p>
         </div>
       </div>
       <div className="flex items-end gap-5">
@@ -50,7 +52,7 @@ export function Kennzahlen() {
         </div>
         <div>
           <span className={zahl}>{b}x</span>
-          <p className={text}>höhere Klickrate bei Anzeigen mit UGC.</p>
+          <p className={text}>{z[1]}</p>
         </div>
       </div>
       <div className="flex items-center gap-5">
@@ -59,7 +61,7 @@ export function Kennzahlen() {
         </div>
         <div>
           <span className={zahl}>{c}%</span>
-          <p className={text}>sagen, dass UGC-Inhalte ihre Kaufentscheidung beeinflussen.</p>
+          <p className={text}>{z[2]}</p>
         </div>
       </div>
       <div className="flex items-end gap-5">
@@ -69,7 +71,7 @@ export function Kennzahlen() {
         </div>
         <div>
           <span className={zahl}>{c}%</span>
-          <p className={text}>geringerer CPC im Vergleich zu klassischen Kampagnen.</p>
+          <p className={text}>{z[3]}</p>
         </div>
       </div>
       <div className="flex items-center gap-5">
@@ -82,7 +84,7 @@ export function Kennzahlen() {
         </div>
         <div>
           <span className={zahl}>&gt;2x</span>
-          <p className={text}>mehr Engagement erzielen UGC-Beiträge im Vergleich zu Markeninhalten.</p>
+          <p className={text}>{z[4]}</p>
         </div>
       </div>
     </div>

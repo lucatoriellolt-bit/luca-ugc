@@ -73,3 +73,7 @@ public/_referenz/
 # Vorschlagsseite (nur lokal, nicht Teil der Website)
 /src/app/%5Fvorschlaege/
 /src/components/vorschlaege/
+
+# Vorschauseiten (nur lokal, nicht Teil der Website)
+/src/app/%5Fvorschau/
+/src/components/vorschau/

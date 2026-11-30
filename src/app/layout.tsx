@@ -5,6 +5,7 @@ import { Navigation } from "@/components/seite/Navigation";
 import { Fusszeile } from "@/components/seite/Fusszeile";
 import { Mauszeiger } from "@/components/seite/Mauszeiger";
 import { ScrollEffekte } from "@/components/seite/ScrollEffekte";
+import { Sprachrahmen } from "@/components/seite/Sprachrahmen";
 import { WhatsAppKnopf } from "@/components/seite/WhatsAppKnopf";
 
 // Alle Schriften liegen lokal in src/fonts (SIL OFL, Lizenztexte daneben).
@@ -77,14 +78,11 @@ export default function RootLayout({
       className={`${firaCode.variable} ${patrickHandSc.variable} ${caprasimo.variable} h-full antialiased`}
     >
       <body className="min-h-full">
-        <a href="#inhalt" className="pill titel sr-only text-[16px] focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60]">
-          Skip to content
-        </a>
-        <div className="w-full overflow-x-clip">
+        <Sprachrahmen>
           <Navigation />
           <main id="inhalt">{children}</main>
           <Fusszeile />
-        </div>
+        </Sprachrahmen>
         <WhatsAppKnopf />
         <ScrollEffekte />
         <Mauszeiger />

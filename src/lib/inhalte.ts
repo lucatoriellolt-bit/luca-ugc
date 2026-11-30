@@ -1,4 +1,5 @@
-// Inhalte, die auf mehreren Seiten vorkommen. Texte wörtlich aus der Design-Vorlage.
+// Inhalte, die auf mehreren Seiten vorkommen. Die Texte dazu stehen in texte.ts.
+import { texte, type Sprache, type Texte } from "./texte";
 
 export type VideoInhalt = {
   id: string;
@@ -17,65 +18,42 @@ export type VideoInhalt = {
   specAd: boolean;
 };
 
-const video = (id: string) => `/videos/${id}.mp4`;
-const poster = (id: string) => `/images/poster/${id}`;
+type VideoId = keyof Texte["videos"];
 
-export const neobank: VideoInhalt = {
-  id: "neobank",
-  name: "Neobank",
-  zeile: "Fintech · talking head + app screens",
-  kurz: "Fintech · 30 sec",
-  beschreibung: "Talking head with app screens, animated captions and a top-down hook.",
-  formate: ["Talking head"],
-  alt: "Neobank spec ad: Luca leaning into the frame, smiling",
-  video: video("neobank"),
-  poster: poster("neobank"),
-  specAd: true,
+const basis: Record<VideoId, { formate: string[]; specAd: boolean }> = {
+  neobank: { formate: ["Talking head"], specAd: true },
+  supplements: { formate: ["Split-screen", "Talking head"], specAd: true },
+  "ai-learning-platform": { formate: ["Interview"], specAd: true },
+  "matcha-land": { formate: ["Podcast"], specAd: false },
 };
 
-export const supplements: VideoInhalt = {
-  id: "supplements",
-  name: "Supplements",
-  zeile: "Health · talking head + product b-roll",
-  kurz: "Health · 63 sec",
-  beschreibung: "Split-screen hook, talking head and product b-roll.",
-  formate: ["Split-screen", "Talking head"],
-  alt: "Supplements spec ad: split screen, Luca with a cold and talking to camera",
-  video: video("supplements"),
-  poster: poster("supplements"),
-  specAd: true,
-};
+/** Videos mit den Texten der gewählten Sprache. */
+export function inhalte(sprache: Sprache) {
+  const v = (id: VideoId): VideoInhalt => ({ id, ...basis[id], ...texte[sprache].videos[id], video: `/videos/${id}.mp4`, poster: `/images/poster/${id}` });
+  const neobank = v("neobank");
+  const supplements = v("supplements");
+  const aiLearning = v("ai-learning-platform");
+  const matchaLand = v("matcha-land");
+  return {
+    neobank,
+    supplements,
+    aiLearning,
+    matchaLand,
+    /** Hero-Karussell: links Neobank, Mitte AI learning platform, rechts Supplements */
+    heroVideos: [neobank, aiLearning, supplements],
+    /** „This could be your next ad“ */
+    specAds: [neobank, supplements, aiLearning],
+  };
+}
 
-export const aiLearning: VideoInhalt = {
-  id: "ai-learning-platform",
-  name: "AI learning platform",
-  zeile: "Apps & AI · interview-style talking head",
-  kurz: "Apps & AI · 43 sec",
-  beschreibung: "Interview-style talking head with a handheld mic and stock b-roll.",
-  formate: ["Interview"],
-  alt: "AI learning platform spec ad: Luca with a handheld microphone",
-  video: video("ai-learning-platform"),
-  poster: poster("ai-learning-platform"),
-  specAd: true,
-};
+// Englische Fassung als direkte Exporte (für Stellen ohne Sprachwahl)
+export const { neobank, supplements, aiLearning, matchaLand, heroVideos, specAds } = inhalte("en");
 
-export const matchaLand: VideoInhalt = {
-  id: "matcha-land",
-  name: "Matcha Land",
-  zeile: "Client work · podcast-style ad",
-  kurz: "Client work · 68 sec",
-  beschreibung: "Podcast-style ad, 68 seconds.",
-  formate: ["Podcast"],
-  alt: "Matcha Land podcast ad: Luca with a glass of matcha",
-  video: video("matcha-land"),
-  poster: poster("matcha-land"),
-  specAd: false,
-};
-
-/** Hero-Karussell: links Neobank, Mitte AI learning platform, rechts Supplements */
-export const heroVideos = [neobank, aiLearning, supplements];
-/** „This could be your next ad“ */
-export const specAds = [neobank, supplements, aiLearning];
+/** Beschriftung eines Video-Knopfs, z. B. „Play the Neobank video“ bzw. „Video abspielen: Neobank“. */
+export function videoLabel(sprache: Sprache, art: "play" | "pause" | "nachVorn", name: string): string {
+  const t = texte[sprache].video;
+  return `${t[art]} ${name} ${art === "nachVorn" ? t.nachVornEnde : t.video}`.trim();
+}
 
 export const kontakt = {
   email: "luca.toriellolt@gmail.com",
@@ -86,10 +64,3 @@ export const kontakt = {
   telefonDe: "+49 178 2789 605",
   telefonDeLink: "tel:+491782789605",
 };
-
-export const navigation = [
-  { name: "Work", href: "/work/" },
-  { name: "References", href: "/references/" },
-  { name: "Why UGC?", href: "/why-ugc/" },
-  { name: "About", href: "/about/" },
-];

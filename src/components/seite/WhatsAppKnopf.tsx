@@ -1,11 +1,18 @@
+"use client";
+
 import { kontakt } from "@/lib/inhalte";
+import { texte } from "@/lib/texte";
+import { useSprache } from "./sprache";
 
 /** Schwebender WhatsApp-Knopf, nur auf dem Handy (bis 760 px). */
 export function WhatsAppKnopf() {
+  const { sprache } = useSprache();
   return (
     <a
       href={kontakt.whatsappLink}
-      aria-label="Chat with Luca on WhatsApp"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={texte[sprache].whatsapp}
       className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-espresso text-butter shadow-[0_10px_24px_-8px_rgb(27_10_2/0.6)] min-[761px]:hidden"
     >
       <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
