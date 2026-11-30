@@ -8,6 +8,7 @@ import { Pinselkante } from "@/components/seite/Pinselkante";
 import { pfad } from "@/lib/pfad";
 import { KiKachel } from "@/components/seite/KiKachel";
 import { texte, type Sprache } from "@/lib/texte";
+import { Muster } from "@/components/seite/Muster";
 
 // Why UGC? nach unterseite-why-ugc.html. Texte auf Deutsch, wörtlich aus dem Design.
 // Der gestrichelte Platzhalter für einen Nachweis ist bewusst weggelassen (nur Text und Strich-Bündel).
@@ -15,7 +16,7 @@ import { texte, type Sprache } from "@/lib/texte";
 export function WhyUgcSeite({ sprache }: { sprache: Sprache }) {
   const t = texte[sprache].why;
   return (
-    <>
+    <Muster seite="why-ugc">
       <section id="top" className="seite flex flex-wrap items-center justify-center gap-x-24 gap-y-12 pb-[80px] pt-[56px] min-[761px]:pb-[96px] min-[761px]:pt-[72px]">
         <div className="flex min-w-0 max-w-[620px] flex-[999_1_420px] flex-col gap-[22px]">
           <h1 className="titel text-[length:var(--text-h2)]">{t.h1}</h1>
@@ -66,6 +67,6 @@ export function WhyUgcSeite({ sprache }: { sprache: Sprache }) {
       <KiKachel sprache={sprache} />
 
       <KontaktBand sprache={sprache} />
-    </>
+    </Muster>
   );
 }

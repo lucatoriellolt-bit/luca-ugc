@@ -7,7 +7,7 @@ import { KiBild } from "./KiBild";
 export function KiKachel({ sprache }: { sprache: Sprache }) {
   const t = texte[sprache].ki;
   return (
-    <section className="seite pb-[80px] min-[761px]:pb-[104px]" data-einblenden>
+    <section className="seite pb-[80px] min-[761px]:pb-[104px]">
       <Link href={zu(sprache, "/why-ugc/real-vs-ai/")} className="ek-kachel flex flex-wrap items-center gap-x-8 gap-y-5 rounded-[26px] bg-lavendel p-5 no-underline min-[761px]:p-7">
         <span className="block w-[84px] flex-none -rotate-[4deg]">
           <HandyRahmen>

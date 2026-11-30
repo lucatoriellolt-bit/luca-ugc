@@ -5,6 +5,7 @@ import { KontaktBand } from "@/components/seite/KontaktBand";
 import { Pinselkante } from "@/components/seite/Pinselkante";
 import { inhalte } from "@/lib/inhalte";
 import { texte, type Sprache } from "@/lib/texte";
+import { Muster } from "@/components/seite/Muster";
 
 // References: Case Study Matcha Land. Aufgabe und Umsetzung beschreiben nur, was im Video zu sehen ist.
 
@@ -12,7 +13,7 @@ export function ReferencesSeite({ sprache }: { sprache: Sprache }) {
   const t = texte[sprache];
   const { matchaLand } = inhalte(sprache);
   return (
-    <>
+    <Muster seite="references">
       <header id="top" className="bg-lavendel">
         <div className="seite flex flex-wrap items-end justify-between gap-x-14 gap-y-5 pb-[60px] pt-[64px]">
           <div className="flex flex-col items-start gap-4">
@@ -88,6 +89,6 @@ export function ReferencesSeite({ sprache }: { sprache: Sprache }) {
       </section>
 
       <KontaktBand sprache={sprache} />
-    </>
+    </Muster>
   );
 }

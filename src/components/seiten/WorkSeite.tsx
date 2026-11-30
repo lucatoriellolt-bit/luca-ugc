@@ -9,6 +9,7 @@ import { SpecAdsRaster } from "@/components/seite/SpecAdsRaster";
 import { inhalte } from "@/lib/inhalte";
 import { pfad } from "@/lib/pfad";
 import { texte, zu, type Sprache } from "@/lib/texte";
+import { Muster } from "@/components/seite/Muster";
 
 // Work: Texte aus unterseite-work.html. Der Kopf ist neu aufgebaut: Seitentitel und Matcha Land teilen sich einen Abschnitt.
 
@@ -16,7 +17,7 @@ export function WorkSeite({ sprache }: { sprache: Sprache }) {
   const t = texte[sprache];
   const { matchaLand } = inhalte(sprache);
   return (
-    <>
+    <Muster seite="work">
       {/* Seitentitel und Kundenarbeit Matcha Land in einem Abschnitt: links Titel und Text, rechts das Handy gross */}
       <header id="top" className="relative bg-lavendel">
         <Pinselkante farbe="lavendel" seite="unten" />
@@ -75,6 +76,6 @@ export function WorkSeite({ sprache }: { sprache: Sprache }) {
       <Orte sprache={sprache} />
 
       <KontaktBand sprache={sprache} />
-    </>
+    </Muster>
   );
 }

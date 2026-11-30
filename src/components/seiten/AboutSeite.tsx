@@ -4,6 +4,7 @@ import { KontaktBand } from "@/components/seite/KontaktBand";
 import { Leistungen } from "@/components/seite/Leistungen";
 import { Pinselkante } from "@/components/seite/Pinselkante";
 import { texte, zu, type Sprache } from "@/lib/texte";
+import { Muster } from "@/components/seite/Muster";
 
 // About: „Why work with me?“, Equipment, Sprachen, Standorte. Die Ortsbilder stehen auf Work und der Startseite.
 // Es steht nur drin, was aus der Design-Vorlage bekannt ist. Alles Weitere ist als Platzhalter markiert.
@@ -14,7 +15,7 @@ export function AboutSeite({ sprache }: { sprache: Sprache }) {
   const t = texte[sprache];
   const punkte = t.start.warum.punkte.map((p, i) => (i === 2 ? { ...p, text: t.about.punkt3 } : p));
   return (
-    <>
+    <Muster seite="about">
       <header id="top" className="seite grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] items-center gap-x-[72px] gap-y-14 pb-[80px] pt-[40px] min-[761px]:pb-[104px] min-[761px]:pt-[64px]">
         <div className="flex flex-col items-start gap-[22px]">
           <span className="notiz text-[36px]">{t.start.hallo}</span>
@@ -96,6 +97,6 @@ export function AboutSeite({ sprache }: { sprache: Sprache }) {
       </section>
 
       <KontaktBand sprache={sprache} />
-    </>
+    </Muster>
   );
 }

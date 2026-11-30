@@ -1,0 +1,160 @@
+
+/* ---------------- Ebenen ---------------- */
+.muster > :is(header, section) {
+  position: relative;
+}
+.muster > :is(header, section):is(.bg-lavendel, .bg-warmweiss) {
+  background-color: transparent;
+}
+.muster > :is(header, section):is(.bg-lavendel, .bg-warmweiss)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.muster > .bg-lavendel::before {
+  background: #dce0f1;
+}
+.muster > .bg-warmweiss::before {
+  background: #f6f3ef;
+}
+.muster > :is(header, section):not(.bg-espresso) > svg[viewBox="0 0 1200 40"] {
+  z-index: -2;
+}
+.muster > :is(header, section):not(.bg-espresso)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(-1 * var(--muster-e));
+  bottom: calc(-1 * var(--muster-e));
+  left: calc(50% - 50vw);
+  width: 100vw;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+
+/* Sanfte Bewegung: Die Formen gleiten beim Scrollen ein kleines Stück gegen den Inhalt (nur transform).
+   Ohne Unterstützung im Browser oder bei reduzierter Bewegung stehen sie still. */
+@keyframes muster-gleiten {
+  from {
+    transform: translate3d(0, 44px, 0);
+  }
+  to {
+    transform: translate3d(0, -44px, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .muster > :is(header, section):not(.bg-espresso)::after {
+      animation: muster-gleiten linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+/* ---------------- Platzierung je Seite (mobil zuerst) ----------------
+   Auf dem Handy liegen nur Flächen; die feine Stiftlinie kommt erst auf breiten Bildschirmen dazu, und nur dort, wo kein Text steht.
+   Schreibweise je Form: Bild  waagrecht  senkrecht / Breite.
+   „bottom calc(var(--muster-e) - 200px)“ heißt: Die Form ragt 200 px über die Unterkante des Abschnitts in den nächsten. */
+
+/* Hinweis: Die Abschnitte werden über ihre Reihenfolge angesprochen (header, section:nth-of-type). Kommt auf einer Seite
+   ein Abschnitt dazu oder fällt einer weg, hier nachziehen.
+
+   Arbeiten: ein warmweisses Band rechts hinter dem Raster. Es endet mit rundem Ende im Abschnitt selbst
+   und läuft nicht in den nächsten (dort liegen schon die gelben Linien). */
+.muster[data-seite="work"] > section:nth-of-type(1)::after {
+  background-image: var(--muster-band-warm);
+  background-position: right -20vw bottom calc(var(--muster-e) + 70px);
+  background-size: 66vw auto;
+}
+
+/* Referenzen: Butter-Bohne oben rechts. Der warmweisse Zug mit Stiftlinie steht aufrecht in der freien Fläche
+   rechts neben dem Text und kommt deshalb erst, wenn dort Platz ist (ab 1280 px). */
+.muster[data-seite="references"] > header::after {
+  background-image: var(--muster-bohne-butter);
+  background-position: right -40vw top calc(var(--muster-e) - 60px);
+  background-size: 108vw auto;
+}
+
+/* Warum UGC?: warmweisse Bohne oben links, Lavendel-Zug von der Anatomie in die Kennzahlen */
+.muster[data-seite="why-ugc"] > section:nth-of-type(1)::after {
+  background-image: var(--muster-bohne-warm);
+  background-position: left -36vw top calc(var(--muster-e) - 70px);
+  background-size: 124vw auto;
+}
+.muster[data-seite="why-ugc"] > section:nth-of-type(3)::after {
+  background-image: var(--muster-zug-lavendel);
+  background-position: right -40vw bottom calc(var(--muster-e) - 130px);
+  background-size: 150vw auto;
+}
+
+/* Über mich: Lavendel-Bohne hinter den Fotos, Lavendel-Band rechts */
+.muster[data-seite="about"] > header::after {
+  background-image: var(--muster-bohne-lavendel);
+  background-position: right -40vw bottom calc(var(--muster-e) - 150px);
+  background-size: 130vw auto;
+}
+.muster[data-seite="about"] > section:nth-of-type(2)::after {
+  background-image: var(--muster-band-lavendel);
+  background-position: right -18vw bottom calc(var(--muster-e) - 320px);
+  background-size: 62vw auto;
+}
+
+/* Kontakt: Butter-Bohne rechts im Kopfabschnitt, hinter der Formularkarte */
+.muster[data-seite="contact"] > section:nth-of-type(1)::after {
+  background-image: var(--muster-bohne2-butter);
+  background-position: right -58vw top calc(var(--muster-e) - 120px);
+  background-size: 128vw auto;
+}
+
+@media (min-width: 761px) {
+  .muster[data-seite="work"] > section:nth-of-type(1)::after {
+    background-position: right 3vw bottom calc(var(--muster-e) + 70px);
+    background-size: min(26vw, 360px) auto;
+  }
+  .muster[data-seite="contact"] > section:nth-of-type(1)::after {
+    background-position: right -30vw top calc(var(--muster-e) - 60px);
+    background-size: 84vw auto;
+  }
+
+  .muster[data-seite="references"] > header::after {
+    background-position: right -10vw top calc(var(--muster-e) - 130px);
+    background-size: min(52vw, 760px) auto;
+  }
+
+  .muster[data-seite="why-ugc"] > section:nth-of-type(1)::after {
+    background-position: left -12vw top calc(var(--muster-e) - 110px);
+    background-size: min(58vw, 840px) auto;
+  }
+  .muster[data-seite="why-ugc"] > section:nth-of-type(3)::after {
+    background-position: right -6vw bottom calc(var(--muster-e) - 210px);
+    background-size: min(72vw, 1040px) auto;
+  }
+
+  .muster[data-seite="about"] > header::after {
+    background-image: var(--muster-bohne-lavendel-k);
+    background-position: right -15vw bottom calc(var(--muster-e) - 170px);
+    background-size: min(56vw, 820px) auto;
+  }
+  .muster[data-seite="about"] > section:nth-of-type(2)::after {
+    background-position: right 2vw bottom calc(var(--muster-e) - 330px);
+    background-size: min(26vw, 360px) auto;
+  }
+
+}
+
+/* Kontakt, zweispaltig: Die Form liegt mittig hinter der Formularkarte und schaut ringsum hervor. */
+@media (min-width: 1100px) {
+  .muster[data-seite="contact"] > section:nth-of-type(1)::after {
+    background-position: right -4.6vw top calc(var(--muster-e) + 55px);
+    background-size: min(64vw, 920px) auto;
+  }
+}
+
+@media (min-width: 1280px) {
+  .muster[data-seite="references"] > section:nth-of-type(2)::after {
+    background-image: var(--muster-steig-warm-k);
+    background-position: right 2vw bottom calc(var(--muster-e) - 70px);
+    background-size: min(18vw, 280px) auto;
+  }
+}

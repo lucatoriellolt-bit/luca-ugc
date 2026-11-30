@@ -1,0 +1,185 @@
+/* Hintergrundmuster der Unterseiten. Erzeugt mit scripts/muster-erzeugen.mjs, nicht von Hand ändern
+   (Platzierung: scripts/muster-regeln.css). Die Formen sind selbst gezeichnet.
+
+   So funktioniert es:
+   - Der Rahmen .muster bildet eine eigene Ebene. Die Hintergrundfarbe jedes Abschnitts wandert in ::before (Ebene -2),
+     die Formen liegen in ::after (Ebene -1) und dürfen über die Abschnittsgrenze hinausragen.
+     So läuft eine Form sauber von einem Abschnitt in den nächsten, immer hinter dem Inhalt.
+   - Die gemalten Kanten zwischen den Abschnitten rücken ebenfalls auf Ebene -2, sonst schnitten sie die Formen durch.
+   - Der dunkle Kontakt-Abschnitt bleibt unverändert und deckt die Formen ab. */
+
+.muster {
+  position: relative;
+  z-index: 0;
+  overflow: clip;
+  --muster-e: 420px; /* so weit reicht die Formen-Ebene über den Abschnitt hinaus */
+  --muster-band-lavendel: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20700%201500%27%20overflow%3D%27visible%27%3E%3Cpath%20d%3D%27M520%20100C600%20420%20110%20470%20130%20800C148%201090%20560%201120%20500%201400%27%20fill%3D%27none%27%20stroke%3D%27%23DCE0F1%27%20stroke-width%3D%27170%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+  --muster-band-warm: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20700%201500%27%20overflow%3D%27visible%27%3E%3Cpath%20d%3D%27M520%20100C600%20420%20110%20470%20130%20800C148%201090%20560%201120%20500%201400%27%20fill%3D%27none%27%20stroke%3D%27%23F6F3EF%27%20stroke-width%3D%27170%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+  --muster-bohne2-butter: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201100%20900%27%20overflow%3D%27visible%27%3E%3Cg%20transform%3D%27translate(1100%200)%20scale(-1%201)%27%3E%3Cpath%20d%3D%27M212%20250C300%2070%20560%2010%20780%2096C990%20178%201090%20380%201040%20580C996%20756%20850%20850%20700%20800C590%20762%20540%20660%20450%20650C350%20640%20320%20760%20230%20820C120%20892%2010%20800%206%20650C2%20500%20140%20396%20212%20250Z%27%20fill%3D%27%23FBF7BA%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --muster-bohne-butter: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201100%20900%27%20overflow%3D%27visible%27%3E%3Cpath%20d%3D%27M212%20250C300%2070%20560%2010%20780%2096C990%20178%201090%20380%201040%20580C996%20756%20850%20850%20700%20800C590%20762%20540%20660%20450%20650C350%20640%20320%20760%20230%20820C120%20892%2010%20800%206%20650C2%20500%20140%20396%20212%20250Z%27%20fill%3D%27%23FBF7BA%27%2F%3E%3C%2Fsvg%3E");
+  --muster-bohne-lavendel: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201100%20900%27%20overflow%3D%27visible%27%3E%3Cpath%20d%3D%27M212%20250C300%2070%20560%2010%20780%2096C990%20178%201090%20380%201040%20580C996%20756%20850%20850%20700%20800C590%20762%20540%20660%20450%20650C350%20640%20320%20760%20230%20820C120%20892%2010%20800%206%20650C2%20500%20140%20396%20212%20250Z%27%20fill%3D%27%23DCE0F1%27%2F%3E%3C%2Fsvg%3E");
+  --muster-bohne-lavendel-k: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201100%20900%27%20overflow%3D%27visible%27%3E%3Cpath%20d%3D%27M212%20250C300%2070%20560%2010%20780%2096C990%20178%201090%20380%201040%20580C996%20756%20850%20850%20700%20800C590%20762%20540%20660%20450%20650C350%20640%20320%20760%20230%20820C120%20892%2010%20800%206%20650C2%20500%20140%20396%20212%20250Z%27%20fill%3D%27%23DCE0F1%27%2F%3E%3Cpath%20transform%3D%27translate(-26%2030)%20rotate(-4%20550%20450)%20scale(.97)%27%20d%3D%27M212%20250C300%2070%20560%2010%20780%2096C990%20178%201090%20380%201040%20580C996%20756%20850%20850%20700%20800C590%20762%20540%20660%20450%20650C350%20640%20320%20760%20230%20820C120%20892%2010%20800%206%20650C2%20500%20140%20396%20212%20250Z%27%20fill%3D%27none%27%20stroke%3D%27%231B0A02%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%273.2%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+  --muster-bohne-warm: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201100%20900%27%20overflow%3D%27visible%27%3E%3Cpath%20d%3D%27M212%20250C300%2070%20560%2010%20780%2096C990%20178%201090%20380%201040%20580C996%20756%20850%20850%20700%20800C590%20762%20540%20660%20450%20650C350%20640%20320%20760%20230%20820C120%20892%2010%20800%206%20650C2%20500%20140%20396%20212%20250Z%27%20fill%3D%27%23F6F3EF%27%2F%3E%3C%2Fsvg%3E");
+  --muster-steig-warm-k: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20620%201500%27%20overflow%3D%27visible%27%3E%3Cpath%20d%3D%27M470%201400C150%201170%20100%20880%20300%20700C478%20540%20520%20320%20180%20100%27%20fill%3D%27none%27%20stroke%3D%27%23F6F3EF%27%20stroke-width%3D%27150%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20transform%3D%27translate(18%20-10)%27%20d%3D%27M470%201400C150%201170%20100%20880%20300%20700C478%20540%20520%20320%20180%20100%27%20fill%3D%27none%27%20stroke%3D%27%231B0A02%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%273.2%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+  --muster-zug-lavendel: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201500%20620%27%20overflow%3D%27visible%27%3E%3Cpath%20d%3D%27M100%20470C330%20150%20620%20100%20800%20300C960%20478%201180%20520%201400%20180%27%20fill%3D%27none%27%20stroke%3D%27%23DCE0F1%27%20stroke-width%3D%27150%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+}
+
+/* ---------------- Ebenen ---------------- */
+.muster > :is(header, section) {
+  position: relative;
+}
+.muster > :is(header, section):is(.bg-lavendel, .bg-warmweiss) {
+  background-color: transparent;
+}
+.muster > :is(header, section):is(.bg-lavendel, .bg-warmweiss)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.muster > .bg-lavendel::before {
+  background: #dce0f1;
+}
+.muster > .bg-warmweiss::before {
+  background: #f6f3ef;
+}
+.muster > :is(header, section):not(.bg-espresso) > svg[viewBox="0 0 1200 40"] {
+  z-index: -2;
+}
+.muster > :is(header, section):not(.bg-espresso)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(-1 * var(--muster-e));
+  bottom: calc(-1 * var(--muster-e));
+  left: calc(50% - 50vw);
+  width: 100vw;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+
+/* Sanfte Bewegung: Die Formen gleiten beim Scrollen ein kleines Stück gegen den Inhalt (nur transform).
+   Ohne Unterstützung im Browser oder bei reduzierter Bewegung stehen sie still. */
+@keyframes muster-gleiten {
+  from {
+    transform: translate3d(0, 44px, 0);
+  }
+  to {
+    transform: translate3d(0, -44px, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .muster > :is(header, section):not(.bg-espresso)::after {
+      animation: muster-gleiten linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+/* ---------------- Platzierung je Seite (mobil zuerst) ----------------
+   Auf dem Handy liegen nur Flächen; die feine Stiftlinie kommt erst auf breiten Bildschirmen dazu, und nur dort, wo kein Text steht.
+   Schreibweise je Form: Bild  waagrecht  senkrecht / Breite.
+   „bottom calc(var(--muster-e) - 200px)“ heißt: Die Form ragt 200 px über die Unterkante des Abschnitts in den nächsten. */
+
+/* Hinweis: Die Abschnitte werden über ihre Reihenfolge angesprochen (header, section:nth-of-type). Kommt auf einer Seite
+   ein Abschnitt dazu oder fällt einer weg, hier nachziehen.
+
+   Arbeiten: ein warmweisses Band rechts hinter dem Raster. Es endet mit rundem Ende im Abschnitt selbst
+   und läuft nicht in den nächsten (dort liegen schon die gelben Linien). */
+.muster[data-seite="work"] > section:nth-of-type(1)::after {
+  background-image: var(--muster-band-warm);
+  background-position: right -20vw bottom calc(var(--muster-e) + 70px);
+  background-size: 66vw auto;
+}
+
+/* Referenzen: Butter-Bohne oben rechts. Der warmweisse Zug mit Stiftlinie steht aufrecht in der freien Fläche
+   rechts neben dem Text und kommt deshalb erst, wenn dort Platz ist (ab 1280 px). */
+.muster[data-seite="references"] > header::after {
+  background-image: var(--muster-bohne-butter);
+  background-position: right -40vw top calc(var(--muster-e) - 60px);
+  background-size: 108vw auto;
+}
+
+/* Warum UGC?: warmweisse Bohne oben links, Lavendel-Zug von der Anatomie in die Kennzahlen */
+.muster[data-seite="why-ugc"] > section:nth-of-type(1)::after {
+  background-image: var(--muster-bohne-warm);
+  background-position: left -36vw top calc(var(--muster-e) - 70px);
+  background-size: 124vw auto;
+}
+.muster[data-seite="why-ugc"] > section:nth-of-type(3)::after {
+  background-image: var(--muster-zug-lavendel);
+  background-position: right -40vw bottom calc(var(--muster-e) - 130px);
+  background-size: 150vw auto;
+}
+
+/* Über mich: Lavendel-Bohne hinter den Fotos, Lavendel-Band rechts */
+.muster[data-seite="about"] > header::after {
+  background-image: var(--muster-bohne-lavendel);
+  background-position: right -40vw bottom calc(var(--muster-e) - 150px);
+  background-size: 130vw auto;
+}
+.muster[data-seite="about"] > section:nth-of-type(2)::after {
+  background-image: var(--muster-band-lavendel);
+  background-position: right -18vw bottom calc(var(--muster-e) - 320px);
+  background-size: 62vw auto;
+}
+
+/* Kontakt: Butter-Bohne rechts im Kopfabschnitt, hinter der Formularkarte */
+.muster[data-seite="contact"] > section:nth-of-type(1)::after {
+  background-image: var(--muster-bohne2-butter);
+  background-position: right -58vw top calc(var(--muster-e) - 120px);
+  background-size: 128vw auto;
+}
+
+@media (min-width: 761px) {
+  .muster[data-seite="work"] > section:nth-of-type(1)::after {
+    background-position: right 3vw bottom calc(var(--muster-e) + 70px);
+    background-size: min(26vw, 360px) auto;
+  }
+  .muster[data-seite="contact"] > section:nth-of-type(1)::after {
+    background-position: right -30vw top calc(var(--muster-e) - 60px);
+    background-size: 84vw auto;
+  }
+
+  .muster[data-seite="references"] > header::after {
+    background-position: right -10vw top calc(var(--muster-e) - 130px);
+    background-size: min(52vw, 760px) auto;
+  }
+
+  .muster[data-seite="why-ugc"] > section:nth-of-type(1)::after {
+    background-position: left -12vw top calc(var(--muster-e) - 110px);
+    background-size: min(58vw, 840px) auto;
+  }
+  .muster[data-seite="why-ugc"] > section:nth-of-type(3)::after {
+    background-position: right -6vw bottom calc(var(--muster-e) - 210px);
+    background-size: min(72vw, 1040px) auto;
+  }
+
+  .muster[data-seite="about"] > header::after {
+    background-image: var(--muster-bohne-lavendel-k);
+    background-position: right -15vw bottom calc(var(--muster-e) - 170px);
+    background-size: min(56vw, 820px) auto;
+  }
+  .muster[data-seite="about"] > section:nth-of-type(2)::after {
+    background-position: right 2vw bottom calc(var(--muster-e) - 330px);
+    background-size: min(26vw, 360px) auto;
+  }
+
+}
+
+/* Kontakt, zweispaltig: Die Form liegt mittig hinter der Formularkarte und schaut ringsum hervor. */
+@media (min-width: 1100px) {
+  .muster[data-seite="contact"] > section:nth-of-type(1)::after {
+    background-position: right -4.6vw top calc(var(--muster-e) + 55px);
+    background-size: min(64vw, 920px) auto;
+  }
+}
+
+@media (min-width: 1280px) {
+  .muster[data-seite="references"] > section:nth-of-type(2)::after {
+    background-image: var(--muster-steig-warm-k);
+    background-position: right 2vw bottom calc(var(--muster-e) - 70px);
+    background-size: min(18vw, 280px) auto;
+  }
+}
