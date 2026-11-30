@@ -13,7 +13,6 @@ const CACHE = path.join(ROOT, ".cache/medien");
 const DESK = path.join(os.homedir(), "Desktop");
 const ICH = path.join(DESK, "ME - Bilder Website/Das bin ich");
 const ORTE = path.join(DESK, "ME - Bilder Website/Next shot could be here");
-const MATCHA = path.join(DESK, "Referenzen/Matcha Land");
 
 await fs.mkdir(CACHE, { recursive: true });
 
@@ -76,8 +75,9 @@ for (const [kuerzel, datei, px, py] of orte) {
 }
 
 // ---- Matcha Land: Querformat-Bild ----
-// Die Vorlage hat rechts und unten einen weissen Rand: nur die Bildfläche (2348 x 1232) verwenden.
-const matchaFlaeche = await sharp(path.join(MATCHA, "Bild.png")).extract({ left: 0, top: 4, width: 2348, height: 1232 }).toBuffer();
+// Quelle ist die bereinigte Fassung der Vorlage (Bildfläche 2348 x 1232, Schriftzug „by Luca Toriello“, ohne Werbetext).
+// Sie liegt lokal in quellen/ und wird nicht veröffentlicht.
+const matchaFlaeche = await sharp(path.resolve(import.meta.dirname, "../quellen/matcha-wide-bereinigt.png")).toBuffer();
 await schreiben(sharp(matchaFlaeche), "matcha", "matcha-wide", [720, 1440], 80);
 
 // ---- Startbilder der Videos (aus public/images/poster/*.jpg, von videos-aufbereiten.sh gezogen) ----
