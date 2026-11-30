@@ -48,7 +48,7 @@ export function Startseite({ sprache }: { sprache: Sprache }) {
               <circle cx="70" cy="70" r="68" fill="#FBF7BA" />
               <g className="stempel-ring">
                 <path id="stempel-kreis" d="M18 70 a 52 52 0 1 1 104 0 a 52 52 0 1 1 -104 0" fill="none" />
-                <text fill="#1B0A02" style={{ fontFamily: "var(--font-titel)", fontSize: "12.5px", letterSpacing: "2px" }}>
+                <text fill="#1B0A02" style={{ fontFamily: "var(--font-mono)", fontSize: "11.5px", letterSpacing: "1.5px", textTransform: "uppercase" }}>
                   <textPath href="#stempel-kreis">ugc creator · social media marketing ·</textPath>
                 </text>
               </g>

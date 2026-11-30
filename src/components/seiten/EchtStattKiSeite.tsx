@@ -104,13 +104,13 @@ function Gruende({ sprache }: { sprache: Sprache }) {
           {t.gruende.map((g, i) => (
             <li key={g.titel} className="ek-karte aufbau" style={{ transitionDelay: `${i * 140}ms` }}>
               <span className="notiz text-[30px]">0{i + 1}</span>
-              <h3 className="titel text-[24px] !tracking-[0.14em]">{g.titel}</h3>
+              <h3 className="titel text-[24px]">{g.titel}</h3>
               <p className="m-0">{g.text}</p>
             </li>
           ))}
           <li className="ek-karte aufbau min-[761px]:col-span-2" style={{ transitionDelay: "280ms" }}>
             <span className="notiz text-[30px]">03</span>
-            <h3 className="titel text-[24px] !tracking-[0.14em]">{t.studien.titel}</h3>
+            <h3 className="titel text-[24px]">{t.studien.titel}</h3>
             <p className="m-0">{t.studien.vor}</p>
             <p className="m-0 flex flex-wrap items-center gap-x-3 gap-y-3">
               {t.studien.woerter.map((w) => (
@@ -164,7 +164,7 @@ function Mischung({ sprache }: { sprache: Sprache }) {
         <div ref={ref} {...attrs} className="rounded-[26px] bg-greige px-6 py-3 min-[761px]:px-8">
           {t.schalter.map((name, n) => (
             <div key={name} className="ek-zeile">
-              <span className="titel text-[20px] !tracking-[0.12em] min-[761px]:text-[22px]">{name}</span>
+              <span className="titel text-[20px] min-[761px]:text-[22px]">{name}</span>
               <span className="ek-schalter" data-seite={seiten[n]} role="img" aria-label={seiten[n] === "ki" ? t.hilftKi : t.bleibtEcht}>
                 <i className="ek-knopf" aria-hidden="true" />
                 <span data-an={seiten[n] === "ki"} aria-hidden="true">

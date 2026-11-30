@@ -30,10 +30,10 @@
   --color-handy-ring: #b9b4ae; /* silberner Ring */
 
   /* ---- Schriften (lokal, alle SIL OFL) ---- */
-  --font-titel: var(--font-patrick-hand-sc), "Trebuchet MS", sans-serif;
+  --font-titel: var(--font-unbounded), "Arial Black", "Helvetica Neue", sans-serif;
   --font-mono: var(--font-fira-code), ui-monospace, Menlo, monospace;
   --font-display: var(--font-caprasimo), Georgia, serif;
-  --font-notiz: var(--font-patrick-hand-sc), "Trebuchet MS", cursive;
+  --font-notiz: var(--font-permanent-marker), "Marker Felt", "Trebuchet MS", cursive;
   --font-sans: var(--font-fira-code), ui-monospace, Menlo, monospace;
   --font-heading: var(--font-titel);
 
@@ -49,8 +49,8 @@
   --text-seite: clamp(44px, 5.6vw, 80px); /* Seitentitel der Unterseiten */
 
   /* ---- Sperrung ---- */
-  --tracking-titel: 0.2em;
-  --tracking-notiz: 0.14em;
+  --tracking-titel: -0.02em;
+  --tracking-notiz: 0.02em;
 
   /* ---- Radien ---- */
   --radius-pill: 999px;
@@ -142,15 +142,15 @@
 }
 
 @layer components {
-  /* Titel: handschriftliche Kapitälchen, weit gesperrt */
+  /* Titel: breite, extrafette Grotesk (Unbounded) */
   .titel {
     font-family: var(--font-titel);
     letter-spacing: var(--tracking-titel);
-    font-weight: 400;
-    line-height: 1.15;
+    font-weight: 800;
+    line-height: 1.12;
     margin: 0;
   }
-  /* Handschrift-Notiz */
+  /* Randnotiz in Marker-Schrift */
   .notiz {
     font-family: var(--font-notiz);
     letter-spacing: var(--tracking-notiz);
@@ -442,8 +442,8 @@ html {
 /* Impressum und Datenschutz */
 .rechtstext h2 {
   font-family: var(--font-titel);
-  letter-spacing: 0.14em;
-  font-weight: 400;
+  letter-spacing: var(--tracking-titel);
+  font-weight: 800;
   font-size: 24px;
   line-height: 1.2;
   margin: 20px 0 0;
@@ -870,7 +870,8 @@ html {
   background: var(--color-butter);
   color: var(--color-espresso);
   font-family: var(--font-titel);
-  letter-spacing: 0.14em;
+  font-weight: 800;
+  letter-spacing: var(--tracking-titel);
   font-size: 15px;
   pointer-events: none;
   opacity: 0;

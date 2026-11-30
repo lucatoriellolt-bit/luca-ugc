@@ -8,7 +8,7 @@ import { ScrollEffekte } from "@/components/seite/ScrollEffekte";
 import { Sprachrahmen } from "@/components/seite/Sprachrahmen";
 import { WhatsAppKnopf } from "@/components/seite/WhatsAppKnopf";
 
-// Alle Schriften liegen lokal in src/fonts (SIL OFL, Lizenztexte daneben).
+// Alle Schriften liegen lokal in src/fonts (SIL OFL, Permanent Marker Apache 2.0; Lizenztexte daneben).
 const firaCode = localFont({
   variable: "--font-fira-code",
   display: "swap",
@@ -18,11 +18,22 @@ const firaCode = localFont({
   ],
 });
 
-const patrickHandSc = localFont({
-  variable: "--font-patrick-hand-sc",
+// Titel: Unbounded (extrafett). Die Schrift läuft sehr breit; size-adjust verkleinert sie auf das Maß, auf das die Seite abgestimmt ist.
+const unbounded = localFont({
+  variable: "--font-unbounded",
   display: "swap",
-  src: "../fonts/patrick-hand-sc-latin-400-normal.woff2",
+  src: "../fonts/unbounded-latin-800-normal.woff2",
+  weight: "800",
+  declarations: [{ prop: "size-adjust", value: "70%" }],
+});
+
+// Randnotizen: Permanent Marker (Apache 2.0), ebenfalls in der Größe angeglichen.
+const permanentMarker = localFont({
+  variable: "--font-permanent-marker",
+  display: "swap",
+  src: "../fonts/permanent-marker-latin-400-normal.woff2",
   weight: "400",
+  declarations: [{ prop: "size-adjust", value: "72%" }],
 });
 
 const caprasimo = localFont({
@@ -75,7 +86,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${firaCode.variable} ${patrickHandSc.variable} ${caprasimo.variable} h-full antialiased`}
+      className={`${firaCode.variable} ${unbounded.variable} ${permanentMarker.variable} ${caprasimo.variable} h-full antialiased`}
     >
       <body className="min-h-full">
         <Sprachrahmen>

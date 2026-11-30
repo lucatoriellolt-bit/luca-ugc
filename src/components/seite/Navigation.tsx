@@ -30,7 +30,7 @@ export function Navigation() {
       >
         <Link href={zu(sprache, "/")} className="flex items-baseline gap-[6px] no-underline min-[390px]:gap-2 min-[440px]:gap-3" title={t.home} aria-current={rest === "/" ? "page" : undefined}>
           <span className="display text-[clamp(24px,7.2vw,28px)] leading-none min-[440px]:text-[34px]">ugc</span>{" "}
-          <span className="titel whitespace-nowrap text-[clamp(10px,3.1vw,12px)] !tracking-[0.08em] min-[390px]:!tracking-[0.12em] min-[440px]:text-[15px] min-[440px]:!tracking-[0.16em] min-[761px]:!tracking-[0.14em] min-[1100px]:text-[18px] min-[1100px]:!tracking-[0.2em]">
+          <span className="titel whitespace-nowrap text-[clamp(10px,3.1vw,12px)] min-[440px]:text-[15px] min-[1100px]:text-[18px]">
             by Luca Toriello
           </span>
         </Link>
@@ -50,7 +50,7 @@ export function Navigation() {
               <Link
                 href={zu(sprache, n.href)}
                 aria-current={aktiv(n.href) ? "page" : undefined}
-                className="nav-link titel block whitespace-nowrap py-3 text-[clamp(11.5px,3.8vw,15px)] !tracking-[0.12em] no-underline min-[761px]:text-[16px] min-[1100px]:text-[18px] min-[1100px]:!tracking-[0.2em]"
+                className="nav-link titel block whitespace-nowrap py-3 text-[clamp(11.5px,3.8vw,15px)] no-underline min-[761px]:text-[16px] min-[1100px]:text-[18px]"
               >
                 {n.name}
               </Link>

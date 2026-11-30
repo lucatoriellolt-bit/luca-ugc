@@ -387,8 +387,9 @@
   border: 2px solid var(--color-espresso);
   border-radius: 8px;
   font-family: var(--font-titel);
+  font-weight: 800;
   font-size: 19px;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--tracking-titel);
   line-height: 1.3;
   background: var(--color-butter);
 }
@@ -456,8 +457,9 @@
   background: #fff;
   box-shadow: inset 0 0 0 1.5px rgb(27 10 2 / 0.25);
   font-family: var(--font-titel);
+  font-weight: 800;
   font-size: 18px;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--tracking-titel);
 }
 .ek-schalter span {
   position: relative;

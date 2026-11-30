@@ -55,7 +55,7 @@ export function ReferencesSeite({ sprache }: { sprache: Sprache }) {
               {t.ref.eckdaten.map(([k, v]) => (
                 <div key={k} className="flex flex-col gap-1">
                   <dt className="text-[13px]">{k}</dt>
-                  <dd className="titel m-0 text-[19px] !tracking-[0.12em]">{v}</dd>
+                  <dd className="titel m-0 text-[19px]">{v}</dd>
                 </div>
               ))}
             </dl>
