@@ -11,8 +11,8 @@ export function Leistungen({ sprache = "en" }: { sprache?: Sprache }) {
       <h2 className="titel text-[length:var(--text-h2)]">{t.titel}</h2>
       <div className="grid grid-cols-1 gap-5 min-[760px]:grid-cols-3">
         {t.karten.map((k, i) => (
-          <div key={k.t} className="flex flex-col items-start gap-3 rounded-[26px] bg-white p-7">
-            <svg aria-hidden="true" viewBox="0 0 40 48" width="40" height="48" fill="none" stroke="#1B0A02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <div key={k.t} className="karte flex flex-col items-start gap-3 rounded-[26px] bg-weiss p-7">
+            <svg aria-hidden="true" viewBox="0 0 40 48" width="40" height="48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d={icons[i]} />
             </svg>
             <h3 className="titel text-[24px]">{k.t}</h3>

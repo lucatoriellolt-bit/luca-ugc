@@ -3,8 +3,12 @@
 // Aufruf: node scripts/muster-erzeugen.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
-const farben = { butter: "#FBF7BA", lavendel: "#DCE0F1", warm: "#F6F3EF" };
-const linie = "#1B0A02";
+// Farben (seit 2026-12-01). Die Namen in den Regeln (butter, lavendel, warm) stammen aus dem ersten Stil; heute
+// bekommt jede Form die Farbe der Fläche, auf der sie liegt: blau auf der Grundfläche, hell auf den blauen Abschnitten.
+// Der vorige Stil steht im Git-Tag stil-original.
+const farben = { butter: true, lavendel: true, warm: true };
+const aufGrund = { flaeche: "#5C88CD", linie: "#5C88CD" };
+const aufAbschnitt = { flaeche: "#DDD4C4", linie: "#131D36" };
 
 // Eigene Formen. Jede hat eine Fläche und optional eine lose, leicht versetzte Kontur (wie mit dem Stift nachgezogen).
 const formen = {
@@ -22,7 +26,7 @@ const formen = {
 
 const uri = (svg) => `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, "%27").replace(/"/g, "%22")}")`;
 
-function bild(name, farbe, mitKontur) {
+function bild(name, farbe, mitKontur, linie) {
   const f = formen[name];
   const k = "kontur" in f && mitKontur ? `<path transform='${f.kontur}' d='${f.pfad}' fill='none' stroke='${linie}' stroke-opacity='.55' stroke-width='3.2' stroke-linecap='round'/>` : "";
   const flaeche = f.pfad ? `<path d='${f.pfad}' fill='${farbe}'/>` : `<path d='${f.strich}' fill='none' stroke='${farbe}' stroke-width='${f.breite}' stroke-linecap='round'/>`;
@@ -44,7 +48,7 @@ let css = `/* Hintergrundmuster der Unterseiten. Erzeugt mit scripts/muster-erze
      die Formen liegen in ::after (Ebene -1) und dürfen über die Abschnittsgrenze hinausragen.
      So läuft eine Form sauber von einem Abschnitt in den nächsten, immer hinter dem Inhalt.
    - Die gemalten Kanten zwischen den Abschnitten rücken ebenfalls auf Ebene -2, sonst schnitten sie die Formen durch.
-   - Der dunkle Kontakt-Abschnitt bleibt unverändert und deckt die Formen ab. */
+   - Das Kontakt-Band (.bg-band) bleibt unverändert und deckt die Formen ab. */
 
 .muster {
   position: relative;
@@ -55,7 +59,15 @@ let css = `/* Hintergrundmuster der Unterseiten. Erzeugt mit scripts/muster-erze
 for (const eintrag of benutzt) {
   const [name, fn, k] = eintrag.split("|");
   if (!formen[name] || !farben[fn]) throw new Error(`Unbekannte Form oder Farbe: ${eintrag}`);
-  css += `  --muster-${name}-${fn}${k}: ${bild(name, farben[fn], k === "-k")};\n`;
+  css += `  --muster-${name}-${fn}${k}: ${bild(name, aufGrund.flaeche, k === "-k", aufGrund.linie)};\n`;
+}
+css += `}
+/* Auf den blauen Abschnitten tragen die Formen die Farbe der Grundfläche */
+.muster > .bg-lavendel {
+`;
+for (const eintrag of benutzt) {
+  const [name, fn, k] = eintrag.split("|");
+  css += `  --muster-${name}-${fn}${k}: ${bild(name, aufAbschnitt.flaeche, k === "-k", aufAbschnitt.linie)};\n`;
 }
 css += `}
 `;

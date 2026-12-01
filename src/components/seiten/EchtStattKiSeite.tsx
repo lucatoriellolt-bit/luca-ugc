@@ -23,7 +23,7 @@ function Vergleich({ sprache }: { sprache: Sprache }) {
       <svg aria-hidden="true" viewBox="0 0 600 520" className="ek-fleck left-[-18%] top-[-6%] h-[112%] w-[136%]" preserveAspectRatio="none">
         <path
           d="M96 250 C 60 120, 190 30, 330 52 C 470 30, 580 130, 548 262 C 590 390, 470 492, 330 470 C 200 500, 70 400, 96 250 Z"
-          fill="#FBF7BA"
+          style={{ fill: "var(--color-butter)" }}
         />
       </svg>
 
@@ -33,7 +33,7 @@ function Vergleich({ sprache }: { sprache: Sprache }) {
             <Bild basis="/images/poster/neobank" breiten={[400, 540, 720]} breite={720} hoehe={1280} sizes="(max-width: 760px) 42vw, 250px" alt={t.altEcht} wichtig />
             {[0, 1, 2].map((n) => (
               <svg key={n} className="ek-herz" viewBox="0 0 32 30" width="30" height="28" aria-hidden="true">
-                <path d={herz} fill="#FBF7BA" />
+                <path d={herz} style={{ fill: "var(--color-butter)" }} />
               </svg>
             ))}
             <span className="ek-leiste" aria-hidden="true">
@@ -202,7 +202,7 @@ function Brief({ sprache }: { sprache: Sprache }) {
           <p className="m-0">{t.text2}</p>
           <div className="flex items-end gap-3 pt-1">
             <span className="notiz text-[40px]">Luca</span>
-            <svg aria-hidden="true" viewBox="0 0 120 30" className="ek-unterschrift mb-[2px] h-[22px] w-[96px]" fill="none" stroke="#1B0A02" strokeWidth="2.6" strokeLinecap="round">
+            <svg aria-hidden="true" viewBox="0 0 120 30" className="ek-unterschrift mb-[2px] h-[22px] w-[96px]" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">
               <path d="M4 18 C 22 6, 34 26, 52 14 C 68 4, 80 24, 96 12 C 104 6, 112 12, 116 16" pathLength={1} />
             </svg>
           </div>

@@ -51,19 +51,19 @@ export function Sprachwahl() {
     <div ref={ref} className="relative">
       <button
         type="button"
-        className="flex h-[44px] cursor-pointer items-center gap-[4px] rounded-full border-[1.5px] border-espresso/25 bg-white px-[8px] min-[390px]:gap-[6px] min-[390px]:px-[10px] min-[761px]:h-[48px] min-[761px]:px-3"
+        className="flex h-[44px] cursor-pointer items-center gap-[4px] rounded-full border-[1.5px] border-espresso/25 bg-weiss px-[8px] min-[390px]:gap-[6px] min-[390px]:px-[10px] min-[761px]:h-[48px] min-[761px]:px-3"
         aria-haspopup="true"
         aria-expanded={offen}
         aria-label={`${texte[sprache].nav.sprache}: ${namen[sprache]}`}
         onClick={() => setOffen((o) => !o)}
       >
         <Flagge sprache={sprache} />
-        <svg aria-hidden="true" viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="#1B0A02" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200" style={{ transform: offen ? "rotate(180deg)" : "none" }}>
+        <svg aria-hidden="true" viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200" style={{ transform: offen ? "rotate(180deg)" : "none" }}>
           <path d="M1.5 1.5 L6 6 L10.5 1.5" />
         </svg>
       </button>
       {offen ? (
-        <ul className="absolute right-0 top-full z-[60] m-0 mt-2 flex min-w-[168px] list-none flex-col gap-1 rounded-[16px] bg-white p-2 shadow-[0_14px_30px_-12px_rgb(27_10_2/0.45)]">
+        <ul className="absolute right-0 top-full z-[60] m-0 mt-2 flex min-w-[168px] list-none flex-col gap-1 karte rounded-[16px] bg-weiss p-2 shadow-[0_14px_30px_-12px_color-mix(in_srgb,var(--color-espresso)_45%,transparent)]">
           {(["en", "de"] as Sprache[]).map((s) => (
             <li key={s}>
               <Link
@@ -71,7 +71,7 @@ export function Sprachwahl() {
                 hrefLang={s}
                 lang={s}
                 aria-current={s === sprache ? "true" : undefined}
-                className={`flex min-h-[44px] items-center gap-3 rounded-[10px] px-3 text-[15px] no-underline ${s === sprache ? "bg-butter font-bold" : "hover:bg-warmweiss"}`}
+                className={`flex min-h-[44px] items-center gap-3 rounded-[10px] px-3 text-[15px] no-underline ${s === sprache ? "bg-butter font-bold" : "hover:bg-butter/40"}`}
                 onClick={() => setOffen(false)}
               >
                 <Flagge sprache={s} />

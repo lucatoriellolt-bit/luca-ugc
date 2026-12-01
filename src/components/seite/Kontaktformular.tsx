@@ -13,7 +13,7 @@ type Zustand = "bereit" | "sendet" | "gesendet" | "fehler";
 
 const feld = "flex flex-col gap-[6px] text-[14px] font-bold";
 const eingabe =
-  "box-border w-full rounded-[12px] border-[1.5px] border-espresso bg-white px-[14px] py-3 text-[16px] font-normal text-espresso";
+  "box-border w-full rounded-[12px] border-[1.5px] border-espresso bg-weiss px-[14px] py-3 text-[16px] font-normal text-espresso";
 
 export function Kontaktformular({ sprache = "en" }: { sprache?: Sprache }) {
   const t = texte[sprache].form;
@@ -53,7 +53,7 @@ export function Kontaktformular({ sprache = "en" }: { sprache?: Sprache }) {
 
   if (zustand === "gesendet") {
     return (
-      <div role="status" className="flex flex-col items-start gap-4 rounded-[26px] bg-white p-8 text-espresso">
+      <div role="status" className="karte flex flex-col items-start gap-4 rounded-[26px] bg-weiss p-8 text-espresso">
         <span className="notiz inline-block -rotate-2 text-[34px]">{t.danke}</span>
         <p className="m-0">{t.unterwegs}</p>
         <button type="button" className="pill titel cursor-pointer border-[1.5px] border-espresso text-[18px]" onClick={() => setZustand("bereit")}>
@@ -64,7 +64,7 @@ export function Kontaktformular({ sprache = "en" }: { sprache?: Sprache }) {
   }
 
   return (
-    <form onSubmit={senden} className="flex flex-col gap-4 rounded-[26px] bg-white p-6 text-espresso min-[480px]:p-8">
+    <form onSubmit={senden} className="karte flex flex-col gap-4 rounded-[26px] bg-weiss p-6 text-espresso min-[480px]:p-8">
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-4">
         <label className={feld}>
           {t.name}
@@ -111,7 +111,7 @@ export function Kontaktformular({ sprache = "en" }: { sprache?: Sprache }) {
       <button
         type="submit"
         disabled={zustand === "sendet"}
-        className="titel min-h-[52px] cursor-pointer rounded-full border-0 bg-espresso text-[20px] text-butter disabled:cursor-wait disabled:opacity-70"
+        className="titel min-h-[52px] cursor-pointer rounded-full border-0 bg-knopf text-[20px] text-espresso disabled:cursor-wait disabled:opacity-70"
       >
         {zustand === "sendet" ? t.sendet : t.senden}
       </button>

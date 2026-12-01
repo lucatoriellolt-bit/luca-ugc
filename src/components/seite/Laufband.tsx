@@ -17,7 +17,7 @@ export function Laufband({ sprache = "en" }: { sprache?: Sprache }) {
     </span>
   );
   return (
-    <div className="overflow-hidden bg-espresso py-4 text-butter">
+    <div className="relative z-[2] overflow-hidden border-b-2 border-espresso bg-band py-4">
       <div className="laufband">
         {reihe(false)}
         {reihe(true)}

@@ -13,7 +13,7 @@ export function WhatsAppKnopf() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={texte[sprache].whatsapp}
-      className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-espresso text-butter shadow-[0_10px_24px_-8px_rgb(27_10_2/0.6)] min-[761px]:hidden"
+      className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-knopf text-espresso shadow-[0_10px_24px_-8px_color-mix(in_srgb,var(--color-espresso)_60%,transparent)] ring-[1.5px] ring-espresso min-[761px]:hidden"
     >
       <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M16 4.5a11.5 11.5 0 0 0-9.9 17.3L4.5 27.5l5.9-1.5A11.5 11.5 0 1 0 16 4.5Z" />

@@ -31,7 +31,7 @@ export function FeedHandy({ alt }: { alt: string }) {
         </span>
         {i > 0 ? (
           <svg key={i} className="like" viewBox="0 0 32 30" width="34" height="32" aria-hidden="true">
-            <path d={herz} fill="#FBF7BA" />
+            <path d={herz} style={{ fill: "var(--color-butter)" }} />
           </svg>
         ) : null}
       </HandyRahmen>

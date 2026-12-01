@@ -64,7 +64,7 @@
   border-radius: 50%;
   background: var(--color-butter);
   color: var(--color-espresso);
-  box-shadow: 0 10px 22px -10px rgb(27 10 2 / 0.55);
+  box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--color-espresso) 55%, transparent);
   transform: rotate(-10deg);
 }
 .ek-schild {
@@ -365,6 +365,7 @@
   padding: 26px 24px 28px;
   border-radius: 26px;
   background: var(--color-warmweiss);
+  box-shadow: inset 0 0 0 1.5px var(--color-espresso);
 }
 .ek-karte:nth-child(odd) {
   transform: rotate(-0.6deg);
@@ -442,7 +443,7 @@
   align-items: center;
   gap: 14px;
   padding: 14px 0;
-  border-bottom: 1.5px dashed rgb(27 10 2 / 0.22);
+  border-bottom: 1.5px dashed color-mix(in srgb, var(--color-espresso) 22%, transparent);
 }
 .ek-zeile:last-child {
   border-bottom: 0;
@@ -454,8 +455,8 @@
   width: 148px;
   height: 44px;
   border-radius: 999px;
-  background: #fff;
-  box-shadow: inset 0 0 0 1.5px rgb(27 10 2 / 0.25);
+  background: var(--color-weiss);
+  box-shadow: inset 0 0 0 1.5px var(--color-espresso);
   font-family: var(--font-titel);
   font-weight: 800;
   font-size: 18px;
@@ -516,7 +517,7 @@
   height: 30px;
   margin-left: -60px;
   background: rgb(255 255 255 / 0.62);
-  box-shadow: 0 2px 6px -2px rgb(27 10 2 / 0.25);
+  box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--color-espresso) 25%, transparent);
   transform: rotate(-3deg);
 }
 .ek-unterschrift path {

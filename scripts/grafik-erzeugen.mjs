@@ -5,9 +5,14 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const OUT = path.resolve(import.meta.dirname, "../public/grafik");
-const BUTTER = "#FBF7BA";
-const ESPRESSO = "#1B0A02";
+// Zielordner: public/grafik, zum Vergleichen auch ein anderer Ordner als erstes Argument.
+const OUT = path.resolve(process.argv[2] ?? path.join(import.meta.dirname, "../public/grafik"));
+// Farben (seit 2026-12-01; der vorige Stil mit Butter und Espresso steht im Git-Tag stil-original).
+// Jede Datei hat einen festen Einsatzort, deshalb trägt sie die Farbe, die dort passt.
+const BUTTER = "#F1C436"; // Akzent: Pinselbündel, Wellen
+const FORM_AUF_BLAU = "#DDD4C4"; // breiter Schwung im Kopf von Work (blauer Abschnitt)
+const LINIE = "#5C88CD"; // Pfeile auf der Grundfläche
+const LINIE_AUF_BLAU = "#131D36"; // Pfeil im blauen Band der Startseite
 
 function zufall(seed) {
   let a = seed >>> 0;
@@ -128,7 +133,7 @@ await fs.mkdir(OUT, { recursive: true });
 // 1. Breiter Schwung hinter dem Karussell (Design: 640 x 614, Linie 150 breit)
 {
   const s = pinsel([[[40, 520], [180, 420], [300, 300], [610, 70]]], (t) => 128 + 34 * Math.sin(Math.PI * (0.12 + 0.8 * t)), { seed: 11, unruhe: 0.045, schritt: 2 });
-  const vb = await svg("schwung-breit.svg", [s], BUTTER);
+  const vb = await svg("schwung-breit.svg", [s], FORM_AUF_BLAU);
   // Platzierung relativ zur Bühne (Design: left -8%, top -3%, width 116%, height 106%)
   const pos = { left: -8 + (vb.x / 640) * 116, top: -3 + (vb.y / 614) * 106, width: (vb.w / 640) * 116, height: (vb.h / 614) * 106 };
   console.log("  -> Bühne:", Object.entries(pos).map(([k, v]) => `${k} ${v.toFixed(2)}%`).join(", "));
@@ -154,13 +159,13 @@ const pfeil = (koerper, kopfA, spitze, kopfB, st, seed) => [
   pinsel(linie(spitze, kopfB), spitz(st * 1.05, st * 0.7), { seed: seed + 2, unruhe: 0.08, schritt: 4 }),
 ];
 // Hero „tap a phone“ (Design: 92 x 40)
-await svg("pfeil-rechts.svg", pfeil([[[3, 30], [26, 8], [54, 4], [86, 14]]], [74, 4], [87, 14], [72, 23], 2.6, 31), ESPRESSO, { x: 0, y: 0, w: 92, h: 40 });
+await svg("pfeil-rechts.svg", pfeil([[[3, 30], [26, 8], [54, 4], [86, 14]]], [74, 4], [87, 14], [72, 23], 2.6, 31), LINIE, { x: 0, y: 0, w: 92, h: 40 });
 // Lavendel-Band (Design: 92 x 34)
-await svg("pfeil-rechts-flach.svg", pfeil([[[3, 26], [26, 6], [54, 4], [86, 14]]], [74, 5], [87, 14], [72, 22], 2.6, 41), ESPRESSO, { x: 0, y: 0, w: 92, h: 34 });
+await svg("pfeil-rechts-flach.svg", pfeil([[[3, 26], [26, 6], [54, 4], [86, 14]]], [74, 5], [87, 14], [72, 22], 2.6, 41), LINIE_AUF_BLAU, { x: 0, y: 0, w: 92, h: 34 });
 // „That’s me“ (Design: 74 x 70)
-await svg("pfeil-schwung.svg", pfeil([[[10, 4], [4, 30], [22, 52], [62, 58]]], [48, 46], [63, 58], [46, 66], 2.8, 51), ESPRESSO, { x: 0, y: 0, w: 74, h: 70 });
+await svg("pfeil-schwung.svg", pfeil([[[10, 4], [4, 30], [22, 52], [62, 58]]], [48, 46], [63, 58], [46, 66], 2.8, 51), LINIE, { x: 0, y: 0, w: 74, h: 70 });
 // Work-Seite „your product here“ (Design: 60 x 64)
-await svg("pfeil-runter.svg", pfeil([[[30, 4], [22, 22], [26, 40], [30, 58]]], [18, 46], [30, 59], [42, 45], 2.8, 61), ESPRESSO, { x: 0, y: 0, w: 60, h: 64 });
+await svg("pfeil-runter.svg", pfeil([[[30, 4], [22, 22], [26, 40], [30, 58]]], [18, 46], [30, 59], [42, 45], 2.8, 61), LINIE, { x: 0, y: 0, w: 60, h: 64 });
 
 // 4. Wellenlinie (Design: 420 x 200, Linien 9 breit)
 await svg(

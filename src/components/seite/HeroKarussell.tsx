@@ -113,7 +113,6 @@ export function HeroKarussell({ sprache = "en" }: { sprache?: Sprache }) {
           aria-hidden="true"
           viewBox="-28 -1 706 593"
           preserveAspectRatio="none"
-          fill="#FBF7BA"
           className="hero-schwung pointer-events-none absolute"
           style={{ left: "-13.07%", top: "-3.17%", width: "127.96%", height: "102.37%" }}
         >

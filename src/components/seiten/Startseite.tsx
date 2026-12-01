@@ -45,14 +45,14 @@ export function Startseite({ sprache }: { sprache: Sprache }) {
           {/* Stempel, Notiz und Pfeil: liegen über dem gelben Schwung (z-index des Blocks), der Pfeil bleibt immer ganz sichtbar */}
           <div className="flex items-center gap-4 pt-[14px] max-[760px]:hidden">
             <svg role="img" aria-label={t.start.stempel} viewBox="0 0 140 140" className="h-[118px] w-[118px] flex-none -rotate-12">
-              <circle cx="70" cy="70" r="68" fill="#FBF7BA" />
+              <circle cx="70" cy="70" r="68" style={{ fill: "var(--color-butter)" }} />
               <g className="stempel-ring">
                 <path id="stempel-kreis" d="M18 70 a 52 52 0 1 1 104 0 a 52 52 0 1 1 -104 0" fill="none" />
-                <text fill="#1B0A02" style={{ fontFamily: "var(--font-mono)", fontSize: "11.5px", letterSpacing: "1.5px", textTransform: "uppercase" }}>
+                <text style={{ fill: "var(--color-espresso)", fontFamily: "var(--font-mono)", fontSize: "11.5px", letterSpacing: "1.5px", textTransform: "uppercase" }}>
                   <textPath href="#stempel-kreis">ugc creator · social media marketing ·</textPath>
                 </text>
               </g>
-              <text x="70" y="84" textAnchor="middle" fill="#1B0A02" style={{ fontFamily: "var(--font-display)", fontSize: "44px" }}>
+              <text x="70" y="84" textAnchor="middle" style={{ fill: "var(--color-espresso)", fontFamily: "var(--font-display)", fontSize: "44px" }}>
                 ugc
               </text>
             </svg>
@@ -106,7 +106,7 @@ export function Startseite({ sprache }: { sprache: Sprache }) {
           ))}
           <div className="flex flex-col gap-[10px] pt-[6px]">
             <div className="flex items-center gap-4">
-              <svg aria-hidden="true" width="34" height="40" viewBox="0 0 34 40" fill="none" stroke="#1B0A02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-none">
+              <svg aria-hidden="true" width="34" height="40" viewBox="0 0 34 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-none">
                 <path d="M17 26 C 9 17, 7 13, 7 10 A10 10 0 0 1 27 10 C 27 13, 25 17, 17 26 Z" />
                 <circle cx="17" cy="10" r="3.4" />
                 <ellipse cx="17" cy="33" rx="12" ry="4.5" />
@@ -114,7 +114,7 @@ export function Startseite({ sprache }: { sprache: Sprache }) {
               <span className="titel text-[21px]">{t.start.warum.ort}</span>
             </div>
             <div className="flex items-center gap-4">
-              <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#1B0A02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-none">
+              <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-none">
                 <path d="M4 21 L30 6 L23 29 L17 20 Z" />
                 <path d="M17 20 L30 6" />
               </svg>

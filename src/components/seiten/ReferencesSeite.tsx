@@ -17,7 +17,7 @@ export function ReferencesSeite({ sprache }: { sprache: Sprache }) {
       <header id="top" className="bg-lavendel">
         <div className="seite flex flex-wrap items-end justify-between gap-x-14 gap-y-5 pb-[60px] pt-[64px]">
           <div className="flex flex-col items-start gap-4">
-            <span className="rounded-full bg-espresso px-[14px] py-1 text-[13px] font-bold text-butter">{t.matcha.kunde}</span>
+            <span className="rounded-full bg-knopf px-[14px] py-1 text-[13px] font-bold text-espresso">{t.matcha.kunde}</span>
             <h1 className="titel text-[length:var(--text-seite)]">Matcha Land</h1>
           </div>
           <p className="m-0 max-w-[460px]">

@@ -17,15 +17,18 @@
  */
 
 @theme inline {
-  /* ---- Farben (an Leanas Seite gemessen, identisch mit DESIGN.md) ---- */
-  --color-greige: #dcd5cf; /* Grundfläche */
-  --color-warmweiss: #f6f3ef; /* Matcha-Land-Bereich (nur in Lucas Design) */
-  --color-lavendel: #dce0f1; /* Band unter dem Hero, Kontaktbereich */
-  --color-butter: #fbf7ba; /* Pinselstriche, Fotorahmen, Stempel, helle Buttons */
-  --color-espresso: #1b0a02; /* Text, dunkle Buttons */
-  --color-creme: #fff6de; /* Akzentfläche von Leanas Founder-Seite, Reserve */
-  --color-weiss: #ffffff;
-  --color-espresso-weich: #6b4a3a; /* Link-Hover aus dem Design */
+  /* ---- Farben (seit 2026-12-01: Warm Travertine, Cornflower String, Mellow Citron, Schrift Dunkelblau) ----
+     Die Namen stammen aus dem ersten Entwurf und stehen heute für Rollen. Der vorige Stil
+     (Greige, Lavendel, Butter, Espresso) ist im Git-Tag stil-original festgehalten. */
+  --color-greige: #ddd4c4; /* Grundfläche */
+  --color-warmweiss: #ddd4c4; /* früher eine hellere Fläche, heute wie die Grundfläche */
+  --color-lavendel: #5c88cd; /* blaue Abschnitte */
+  --color-band: #5c88cd; /* Kontakt-Band und Laufband */
+  --color-butter: #f1c436; /* Akzente: Pinselstriche, Stempel, Markierungen */
+  --color-espresso: #131d36; /* Schrift */
+  --color-weiss: #ddd4c4; /* Knöpfe und Karten (mit feiner Linie) */
+  --color-espresso-weich: var(--link-hover); /* Link-Hover, je nach Fläche */
+  --color-knopf: var(--knopf); /* Knopf-Fläche: hängt vom Abschnitt ab, siehe „Farbrollen“ */
   --color-handy: #161616; /* Handy-Körper */
   --color-handy-ring: #b9b4ae; /* silberner Ring */
 
@@ -61,9 +64,9 @@
   --radius-handy-bild: 33px;
 
   /* ---- Schatten (Leanas Seite ist flach; Schatten stammen aus Lucas Design) ---- */
-  --shadow-pill: 0 6px 0 -2px rgb(27 10 2 / 0.14);
-  --shadow-handy: 0 0 0 2px #b9b4ae, 0 26px 42px -20px rgb(27 10 2 / 0.5);
-  --shadow-postkarte: 0 22px 34px -20px rgb(27 10 2 / 0.55);
+  --shadow-pill: 0 6px 0 -2px color-mix(in srgb, var(--color-espresso) 14%, transparent);
+  --shadow-handy: 0 0 0 2px #b9b4ae, 0 26px 42px -20px color-mix(in srgb, var(--color-espresso) 50%, transparent);
+  --shadow-postkarte: 0 22px 34px -20px color-mix(in srgb, var(--color-espresso) 55%, transparent);
 
   /* ---- Abstände ---- */
   --spacing-rand: 40px; /* Seitenrand Desktop */
@@ -102,24 +105,24 @@
 }
 
 :root {
-  --background: #dcd5cf;
-  --foreground: #1b0a02;
-  --card: #ffffff;
-  --card-foreground: #1b0a02;
-  --popover: #ffffff;
-  --popover-foreground: #1b0a02;
-  --primary: #1b0a02;
-  --primary-foreground: #fbf7ba;
-  --secondary: #ffffff;
-  --secondary-foreground: #1b0a02;
-  --muted: #f6f3ef;
-  --muted-foreground: #1b0a02;
-  --accent: #fbf7ba;
-  --accent-foreground: #1b0a02;
+  --background: #ddd4c4;
+  --foreground: #131d36;
+  --card: #ddd4c4;
+  --card-foreground: #131d36;
+  --popover: #ddd4c4;
+  --popover-foreground: #131d36;
+  --primary: #5c88cd;
+  --primary-foreground: #131d36;
+  --secondary: #ddd4c4;
+  --secondary-foreground: #131d36;
+  --muted: #ddd4c4;
+  --muted-foreground: #131d36;
+  --accent: #f1c436;
+  --accent-foreground: #131d36;
   --destructive: #a3231a;
-  --border: #1b0a02;
-  --input: #1b0a02;
-  --ring: #1b0a02;
+  --border: #131d36;
+  --input: #131d36;
+  --ring: #131d36;
   --radius: 0.75rem;
 }
 
@@ -139,6 +142,25 @@
     outline: 3px solid var(--color-espresso);
     outline-offset: 3px;
   }
+}
+
+/* Farbrollen: Knöpfe, Linien, große Formen und Fotorahmen nehmen je nach Fläche eine andere Farbe an.
+   Grundfläche und Karten: blau. Auf den blauen Abschnitten: gelbe Knöpfe und Rahmen, dunkle Linien, helle Formen. */
+:root,
+.karte {
+  --knopf: var(--color-lavendel);
+  --linie: var(--color-lavendel);
+  --form: var(--color-lavendel);
+  --rahmen: var(--color-lavendel);
+  --link-hover: #3a5686;
+}
+.bg-lavendel,
+.bg-band {
+  --knopf: var(--color-butter);
+  --linie: var(--color-espresso);
+  --form: var(--color-greige);
+  --rahmen: var(--color-butter);
+  --link-hover: var(--color-espresso);
 }
 
 @layer components {
@@ -184,14 +206,21 @@
     background: var(--color-weiss);
     color: var(--color-espresso);
     text-decoration: none;
-    box-shadow: var(--shadow-pill);
+    box-shadow:
+      inset 0 0 0 1.5px var(--color-espresso),
+      var(--shadow-pill);
   }
   .pill-dunkel {
-    background: var(--color-espresso);
-    color: var(--color-butter);
+    background: var(--knopf);
+    color: var(--color-espresso);
+    box-shadow: var(--shadow-pill);
+  }
+  /* Karten: auf der gleichfarbigen Grundfläche durch eine feine Linie abgesetzt */
+  .karte {
+    box-shadow: inset 0 0 0 1.5px var(--color-espresso);
   }
   .postkarte {
-    background: var(--color-butter);
+    background: var(--rahmen);
     padding: 10px 10px 38px;
     box-shadow: var(--shadow-postkarte);
   }
@@ -232,7 +261,7 @@
     );
     box-shadow:
       0 0 0 0.3cqw #2f2d2b,
-      0 26px 42px -20px rgb(27 10 2 / 0.5);
+      0 26px 42px -20px color-mix(in srgb, var(--color-espresso) 50%, transparent);
   }
   .handy-blende {
     position: relative;
@@ -319,7 +348,7 @@
     min-width: 44px;
     min-height: 44px;
     border-radius: 50%;
-    background: rgb(27 10 2 / 0.74);
+    background: color-mix(in srgb, var(--color-espresso) 74%, transparent);
     transform: translate(-50%, -50%);
     transition: opacity var(--duration-blende) ease;
     pointer-events: none;
@@ -599,10 +628,10 @@ html {
   background: var(--color-espresso);
 }
 .punktfeld i[data-an="false"] {
-  background: rgb(27 10 2 / 0.14);
+  background: color-mix(in srgb, var(--color-espresso) 14%, transparent);
 }
 [data-bereit="true"] .punktfeld i[data-an="true"] {
-  background: rgb(27 10 2 / 0.14);
+  background: color-mix(in srgb, var(--color-espresso) 14%, transparent);
   transition: background 260ms ease;
 }
 [data-bereit="true"][data-da="true"] .punktfeld i[data-an="true"] {
@@ -615,7 +644,7 @@ html {
   transform-origin: bottom;
 }
 .balken[data-hell="true"] {
-  background: rgb(27 10 2 / 0.25);
+  background: color-mix(in srgb, var(--color-espresso) 25%, transparent);
 }
 [data-bereit="true"] .balken {
   transform: scaleY(0);
@@ -634,7 +663,7 @@ html {
   height: 120px;
   flex: none;
   border-radius: 50%;
-  background: conic-gradient(var(--color-espresso) calc(var(--anteil) * 1%), rgb(27 10 2 / 0.14) 0);
+  background: conic-gradient(var(--color-espresso) calc(var(--anteil) * 1%), color-mix(in srgb, var(--color-espresso) 14%, transparent) 0);
 }
 [data-bereit="true"] .torte {
   --anteil: 0;
@@ -664,7 +693,7 @@ html {
   animation: herz 520ms var(--ease-karussell) both;
 }
 .marker {
-  background: linear-gradient(to top, #fbf7ba 46%, rgb(251 247 186 / 0) 46%) no-repeat;
+  background: linear-gradient(to top, var(--color-butter) 46%, transparent 46%) no-repeat;
   background-size: 100% 100%;
   padding: 0 0.12em;
 }
@@ -740,7 +769,7 @@ html {
   border-radius: 6px;
 }
 .segment::before {
-  background: rgb(27 10 2 / 0.16);
+  background: color-mix(in srgb, var(--color-espresso) 16%, transparent);
 }
 .segment[data-fertig="true"]::before {
   background: var(--color-espresso);
@@ -814,6 +843,7 @@ html {
   }
 }
 .hero-schwung {
+  fill: var(--form);
   animation: malen 1200ms var(--ease-karussell) 150ms both;
 }
 
@@ -879,7 +909,7 @@ html {
   transition:
     opacity 160ms ease,
     transform 120ms ease-out;
-  box-shadow: 0 8px 20px -10px rgb(27 10 2 / 0.5);
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--color-espresso) 50%, transparent);
 }
 .mauszeiger[data-an="true"] {
   opacity: 1;

@@ -44,7 +44,7 @@ export function WorkSeite({ sprache }: { sprache: Sprache }) {
           </div>
 
           <div className="flex max-w-[600px] flex-col items-start gap-5 min-[900px]:col-start-1 min-[900px]:row-start-2 min-[900px]:self-start">
-            <span className="rounded-full bg-espresso px-[14px] py-1 text-[13px] font-bold text-butter">{t.matcha.kunde}</span>
+            <span className="rounded-full bg-knopf px-[14px] py-1 text-[13px] font-bold text-espresso">{t.matcha.kunde}</span>
             <h2 className="titel text-[length:var(--text-h2)]">Matcha Land</h2>
             <p className="m-0">
               <strong>{t.matcha.fett}</strong>

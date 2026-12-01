@@ -78,7 +78,7 @@ export function Kennzahlen({ sprache = "en" }: { sprache?: Sprache }) {
         <div className="flex w-[132px] flex-none flex-wrap items-center justify-center gap-2" aria-hidden="true">
           {[0, 1, 2].map((i) => (
             <svg key={i} className="herz" viewBox="0 0 32 30" width={i === 0 ? 34 : 44} height={i === 0 ? 32 : 42} style={{ animationDelay: `${300 + i * 260}ms` }}>
-              <path d={herz} fill={i === 0 ? "rgb(27 10 2 / 0.25)" : "#1B0A02"} />
+              <path d={herz} style={{ fill: i === 0 ? "color-mix(in srgb, var(--color-espresso) 25%, transparent)" : "var(--color-espresso)" }} />
             </svg>
           ))}
         </div>

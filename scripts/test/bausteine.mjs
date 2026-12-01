@@ -84,7 +84,8 @@ for (const [name, viewport] of [["desktop", { width: 1440, height: 900 }], ["mob
     werte: [...document.querySelectorAll(".marker")].map((e) => e.textContent).join(" "),
     torte: getComputedStyle(document.querySelector(".torte")).getPropertyValue("--anteil").trim(),
     balken: [...document.querySelectorAll(".balken")].filter((e) => getComputedStyle(e).transform !== "matrix(1, 0, 0, 1, 0, 0)" && getComputedStyle(e).transform !== "none").length,
-    punkte: [...document.querySelectorAll('.punktfeld i[data-an="true"]')].filter((e) => getComputedStyle(e).backgroundColor === "rgb(27, 10, 2)").length,
+    // Schriftfarbe der Seite (Token --color-espresso), als berechnete Farbe
+    punkte: ((voll) => [...document.querySelectorAll('.punktfeld i[data-an="true"]')].filter((e) => getComputedStyle(e).backgroundColor === voll).length)(getComputedStyle(document.body).color),
   }));
   ok("Kennzahlen: Zahlen hochgezählt", zahlen.werte === "92% 8x 50% 50% >2x", zahlen.werte);
   ok("Kennzahlen: 92 Punkte, Balken und Torte aufgebaut", zahlen.punkte === 92 && zahlen.balken === 0 && zahlen.torte === "50", JSON.stringify(zahlen));
@@ -121,7 +122,7 @@ for (const [titel, optionen] of [["ohne JavaScript", { javaScriptEnabled: false 
     await page.goto(URL + s, { waitUntil: "load" });
     await sleep(500);
     const r = await page.evaluate(() => {
-      const unsichtbar = [...document.querySelectorAll(".aufbau, .herz, .punktfeld i[data-an='true'], #orte-raster > *")].filter((e) => { const c = getComputedStyle(e); return c.opacity === "0" || (e.matches("#orte-raster > *") && c.transform !== "none") || (e.matches(".punktfeld i") && c.backgroundColor !== "rgb(27, 10, 2)"); }).length;
+      const unsichtbar = [...document.querySelectorAll(".aufbau, .herz, .punktfeld i[data-an='true'], #orte-raster > *")].filter((e) => { const c = getComputedStyle(e); return c.opacity === "0" || (e.matches("#orte-raster > *") && c.transform !== "none") || (e.matches(".punktfeld i") && c.backgroundColor !== getComputedStyle(document.body).color); }).length;
       const linien = [...document.querySelectorAll(".zeichnen path")].filter((e) => !["0px", "0", "none"].includes(getComputedStyle(e).strokeDashoffset)).length;
       const balken = [...document.querySelectorAll(".balken")].filter((e) => getComputedStyle(e).transform.startsWith("matrix(1, 0, 0, 0")).length;
       return { unsichtbar, linien, balken };
