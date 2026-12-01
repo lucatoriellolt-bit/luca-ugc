@@ -56,7 +56,7 @@ export function videoLabel(sprache: Sprache, art: "play" | "pause" | "nachVorn",
 }
 
 export const kontakt = {
-  email: "luca.toriellolt@gmail.com",
+  email: "hello@ugcbyluca.com",
   // WhatsApp läuft über die deutsche Nummer.
   whatsappLink: "https://wa.me/491782789605",
   telefonCh: "+41 77 506 2846",
