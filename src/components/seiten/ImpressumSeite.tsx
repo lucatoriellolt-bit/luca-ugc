@@ -3,7 +3,7 @@ import { kontakt } from "@/lib/inhalte";
 import { texte, type Sprache } from "@/lib/texte";
 
 // Öffentliche Adresse der Website, ohne Protokoll, für die Zeile „Website“.
-const adresse = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://lucatoriellolt-bit.github.io/luca-ugc").replace(/\/$/, "");
+const adresse = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ugcbyluca.com").replace(/\/$/, "");
 
 export function ImpressumSeite({ sprache }: { sprache: Sprache }) {
   const t = texte[sprache].impressum;

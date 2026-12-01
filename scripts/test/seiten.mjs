@@ -14,7 +14,7 @@ const seiten = [...basis, ...basis.map((s) => (s ? `de/${s}` : "de"))];
 let fehler = 0;
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 for (const [kurz, viewport] of [["d", { width: 1440, height: 900 }], ["m", { width: 390, height: 844 }]]) {
-  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, ignoreHTTPSErrors: true });
   for (const s of seiten) {
     const page = await ctx.newPage();
     const probleme = [];
@@ -62,7 +62,7 @@ for (const [kurz, viewport] of [["d", { width: 1440, height: 900 }], ["m", { wid
   await ctx.close();
 }
 // interne Links prüfen
-const ctx = await browser.newContext();
+const ctx = await browser.newContext({ ignoreHTTPSErrors: true });
 const intern = [...globalThis.alleLinks].filter((l) => l.startsWith("/") && !l.startsWith("//"));
 for (const l of [...new Set(intern.map((x) => x.split("#")[0]))].sort()) {
   const r = await ctx.request.get(URL.replace(/(https?:\/\/[^/]+).*/, "$1") + l);

@@ -46,7 +46,7 @@ const caprasimo = localFont({
 });
 
 // Öffentliche Adresse der Seite, inklusive Unterpfad bei GitHub Pages.
-const adresse = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://lucatoriellolt-bit.github.io/luca-ugc").replace(/\/$/, "");
+const adresse = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ugcbyluca.com").replace(/\/$/, "");
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${adresse}/`),

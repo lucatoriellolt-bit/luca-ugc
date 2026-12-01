@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
 
-const adresse = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://lucatoriellolt-bit.github.io/luca-ugc").replace(/\/$/, "");
+const adresse = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ugcbyluca.com").replace(/\/$/, "");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const seiten = ["/", "/work/", "/references/", "/why-ugc/", "/why-ugc/real-vs-ai/", "/about/", "/contact/"];
