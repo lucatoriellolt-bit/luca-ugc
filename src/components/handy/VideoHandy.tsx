@@ -16,7 +16,6 @@ export function VideoHandy({ video, sizes = "250px", wichtig = false, sprache = 
       className="handy-knopf"
       onClick={umschalten}
       aria-label={videoLabel(sprache, spielt ? "pause" : "play", video.name)}
-      data-zeiger={spielt ? "pause" : "play"}
       aria-pressed={spielt}
     >
       <HandyRahmen>

@@ -1,5 +1,5 @@
 // Prüft die ergänzten Bausteine: Untertitel-Titel, Ablauf, Laufband, Stapel, Kennzahlen, Feed,
-// Anatomie, Filter, FAQ, Mauszeiger. Aufruf: node scripts/test/bausteine.mjs [http://localhost:3210]
+// Anatomie, Filter, FAQ, normaler Mauszeiger über den Handys. Aufruf: node scripts/test/bausteine.mjs [http://localhost:3210]
 import { chromium } from "playwright-core";
 import { texteFuer } from "./sprache.mjs";
 const URL = (process.argv[2] ?? "http://localhost:3210").replace(/\/$/, "");
@@ -36,15 +36,9 @@ for (const [name, viewport] of [["desktop", { width: 1440, height: 900 }], ["mob
     const handy = page.locator('.karussell-platz[data-platz="mitte"] button');
     const b = await handy.boundingBox();
     await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
-    await page.mouse.move(b.x + b.width / 2 + 4, b.y + b.height / 2 + 4);
     await sleep(250);
-    const z = await page.evaluate(() => { const e = document.querySelector(".mauszeiger"); return { an: e.dataset.an, text: e.textContent, cursor: getComputedStyle(document.querySelector(".handy-knopf")).cursor }; });
-    ok("Eigener Mauszeiger über dem Handy", z.an === "true" && z.text === "play" && z.cursor === "none", JSON.stringify(z));
-    await page.mouse.move(40, 300);
-    await sleep(200);
-    ok("Mauszeiger verschwindet neben dem Handy", (await page.evaluate(() => document.querySelector(".mauszeiger").dataset.an)) === "false");
-  } else {
-    ok("Kein eigener Mauszeiger auf dem Handy", !(await page.evaluate(() => document.documentElement.classList.contains("zeiger-aktiv"))));
+    const z = await page.evaluate(() => ({ kreis: document.querySelectorAll(".mauszeiger").length, cursor: getComputedStyle(document.querySelector(".handy-knopf")).cursor }));
+    ok("Normaler Mauszeiger über dem Handy, kein eigener Kreis", z.kreis === 0 && z.cursor === "pointer", JSON.stringify(z));
   }
   ok("Handys schweben, Schwung malt sich", await page.evaluate(() => getComputedStyle(document.querySelector(".karussell-platz .handy-knopf > .handy")).animationName === "schweben" && getComputedStyle(document.querySelector(".hero-schwung")).animationName === "malen"));
   const gestapelt = await page.evaluate(() => [...document.querySelectorAll("#orte-raster > *")].filter((k) => k.style.transform.includes("rotate")).length);

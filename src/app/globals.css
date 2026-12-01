@@ -884,46 +884,6 @@ html {
   transition: transform 900ms var(--ease-karussell);
 }
 
-/* Eigener Mauszeiger über den Handys (nur mit Maus). Klein wie ein Mauszeiger;
-   der Versatz ist die halbe Größe, damit der Kreis mittig auf der Mausspitze sitzt. */
-.mauszeiger {
-  --zeiger-groesse: 42px;
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 70;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--zeiger-groesse);
-  height: var(--zeiger-groesse);
-  margin: calc(var(--zeiger-groesse) / -2) 0 0 calc(var(--zeiger-groesse) / -2);
-  border-radius: 50%;
-  background: var(--color-butter);
-  color: var(--color-espresso);
-  font-family: var(--font-titel);
-  font-weight: 800;
-  font-size: 9px;
-  line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate3d(var(--x, -200px), var(--y, -200px), 0) scale(0.4);
-  transition:
-    opacity 160ms ease,
-    transform 120ms ease-out;
-  box-shadow: 0 4px 10px -5px color-mix(in srgb, var(--color-espresso) 50%, transparent);
-}
-.mauszeiger[data-an="true"] {
-  opacity: 1;
-  transform: translate3d(var(--x), var(--y), 0) scale(1);
-}
-html.zeiger-aktiv .handy-knopf {
-  cursor: none;
-}
-
 /* FAQ */
 .faq-antwort {
   display: grid;

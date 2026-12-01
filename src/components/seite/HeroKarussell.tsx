@@ -153,7 +153,6 @@ export function HeroKarussell({ sprache = "en" }: { sprache?: Sprache }) {
                 }}
                 className="handy-knopf"
                 aria-label={istAktiv ? videoLabel(sprache, spielt ? "pause" : "play", video.name) : videoLabel(sprache, "nachVorn", video.name)}
-                data-zeiger={istAktiv ? (spielt ? "pause" : "play") : "view"}
                 onClick={() => {
                   if (klickSperre.current) return;
                   if (istAktiv) umschalten();

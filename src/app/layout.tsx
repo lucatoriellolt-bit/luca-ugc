@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Navigation } from "@/components/seite/Navigation";
 import { Fusszeile } from "@/components/seite/Fusszeile";
-import { Mauszeiger } from "@/components/seite/Mauszeiger";
 import { ScrollEffekte } from "@/components/seite/ScrollEffekte";
 import { Sprachrahmen } from "@/components/seite/Sprachrahmen";
 import { WhatsAppKnopf } from "@/components/seite/WhatsAppKnopf";
@@ -96,7 +95,6 @@ export default function RootLayout({
         </Sprachrahmen>
         <WhatsAppKnopf />
         <ScrollEffekte />
-        <Mauszeiger />
       </body>
     </html>
   );
